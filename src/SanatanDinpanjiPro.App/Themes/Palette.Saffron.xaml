@@ -1,0 +1,128 @@
+<!-- গেরুয়া থিম — গেরুয়া Sidebar, হালকা পীতাভ পটভূমি -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- মূল রঙ (CLAUDE.md Color Palette) -->
+    <Color x:Key="Color.Maroon">#800000</Color>
+    <Color x:Key="Color.DeepMaroon">#4A0000</Color>
+    <Color x:Key="Color.Gold">#D4AF37</Color>
+    <Color x:Key="Color.BrightGold">#FFD700</Color>
+    <Color x:Key="Color.Saffron">#FF9933</Color>
+    <Color x:Key="Color.Cream">#FFF5DC</Color>
+    <Color x:Key="Color.DarkText">#241508</Color>
+
+    <SolidColorBrush x:Key="Brush.Maroon" Color="#800000" />
+    <SolidColorBrush x:Key="Brush.Gold" Color="#D4AF37" />
+    <SolidColorBrush x:Key="Brush.BrightGold" Color="#FFD700" />
+    <SolidColorBrush x:Key="Brush.Saffron" Color="#FF9933" />
+
+    <!-- জানালা ও কন্টেন্ট -->
+    <LinearGradientBrush x:Key="Brush.Window.Background" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#FFE6C7" />
+        <GradientStop Offset="1" Color="#FFE6C7" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.TitleBar.Background" Color="#FFF6E4" />
+    <SolidColorBrush x:Key="Brush.TitleBar.Foreground" Color="#3A1A06" />
+    <LinearGradientBrush x:Key="Brush.Header.Background" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#FFD28F" />
+        <GradientStop Offset="0.5" Color="#FFD28F" />
+        <GradientStop Offset="1" Color="#FFD28F" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.Header.Title" Color="#9A0A0A" />
+    <SolidColorBrush x:Key="Brush.Header.Subtitle" Color="#4A1A06" />
+
+    <!-- Sidebar -->
+    <LinearGradientBrush x:Key="Brush.Sidebar.Background" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#8F3405" />
+        <GradientStop Offset="0.6" Color="#8F3405" />
+        <GradientStop Offset="1" Color="#8F3405" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.Sidebar.Foreground" Color="#FFF0CC" />
+    <SolidColorBrush x:Key="Brush.Sidebar.HoverBackground" Color="#33FFD700" />
+    <LinearGradientBrush x:Key="Brush.Sidebar.ActiveBackground" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#FFF1B8" />
+        <GradientStop Offset="1" Color="#FFD45C" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.Sidebar.ActiveForeground" Color="#6A1F00" />
+    <SolidColorBrush x:Key="Brush.Sidebar.ActiveBorder" Color="#FFD700" />
+    <SolidColorBrush x:Key="Brush.Sidebar.Edge" Color="#D4AF37" />
+
+    <!-- Card -->
+    <SolidColorBrush x:Key="Brush.Card.Background" Color="#FFFCF3" />
+    <SolidColorBrush x:Key="Brush.Card.AltBackground" Color="#FFF3D9" />
+    <LinearGradientBrush x:Key="Brush.Card.Border" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#E9C766" />
+        <GradientStop Offset="0.5" Color="#C9962B" />
+        <GradientStop Offset="1" Color="#E9C766" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush.CardHeader.Background" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#B44A0A" />
+        <GradientStop Offset="1" Color="#B44A0A" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.CardHeader.Foreground" Color="#FFF3D6" />
+    <SolidColorBrush x:Key="Brush.Shadow" Color="#7A4A10" />
+
+    <!-- লেখা -->
+    <SolidColorBrush x:Key="Brush.Text.Primary" Color="#241508" />
+    <SolidColorBrush x:Key="Brush.Text.Secondary" Color="#6B4A2B" />
+    <SolidColorBrush x:Key="Brush.Text.Accent" Color="#B2430A" />
+    <SolidColorBrush x:Key="Brush.Text.Holiday" Color="#D32F2F" />
+    <SolidColorBrush x:Key="Brush.Text.OnDark" Color="#FFF3D6" />
+    <SolidColorBrush x:Key="Brush.Text.Disabled" Color="#A89580" />
+    <SolidColorBrush x:Key="Brush.Divider" Color="#E8D3A2" />
+
+    <!-- Button -->
+    <LinearGradientBrush x:Key="Brush.Button.Primary.Background" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#C2520E" />
+        <GradientStop Offset="1" Color="#C2520E" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.Button.Primary.Foreground" Color="#FFF3D6" />
+    <LinearGradientBrush x:Key="Brush.Button.Saffron.Background" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#FFB65C" />
+        <GradientStop Offset="1" Color="#F07B16" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.Button.Saffron.Foreground" Color="#3A0A00" />
+    <LinearGradientBrush x:Key="Brush.Button.Gold.Background" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#FFE58A" />
+        <GradientStop Offset="1" Color="#D4AF37" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.Button.Gold.Foreground" Color="#4A0000" />
+    <LinearGradientBrush x:Key="Brush.Button.Secondary.Background" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#FFFDF6" />
+        <GradientStop Offset="1" Color="#FBEBCB" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.Button.Secondary.Foreground" Color="#8B0A0A" />
+    <SolidColorBrush x:Key="Brush.Button.HoverOverlay" Color="#26FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Button.PressedOverlay" Color="#26000000" />
+
+    <!-- Input -->
+    <SolidColorBrush x:Key="Brush.Input.Background" Color="#FFFFFDF8" />
+    <SolidColorBrush x:Key="Brush.Input.Border" Color="#D9B866" />
+    <SolidColorBrush x:Key="Brush.Input.Foreground" Color="#241508" />
+    <SolidColorBrush x:Key="Brush.Input.FocusBorder" Color="#E8701A" />
+    <SolidColorBrush x:Key="Brush.Accent" Color="#E8701A" />
+    <SolidColorBrush x:Key="Brush.Check.Background" Color="#2E9E44" />
+    <SolidColorBrush x:Key="Brush.Selection" Color="#40FF9933" />
+
+    <!-- ক্যালেন্ডার -->
+    <LinearGradientBrush x:Key="Brush.Today.Background" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#C2520E" />
+        <GradientStop Offset="1" Color="#C2520E" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="Brush.Today.Foreground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Festival.Background" Color="#FDE3E3" />
+    <SolidColorBrush x:Key="Brush.Vrat.Background" Color="#E4F5DD" />
+    <SolidColorBrush x:Key="Brush.OtherMonth.Foreground" Color="#B8A48A" />
+
+    <!-- Status bar -->
+    <LinearGradientBrush x:Key="Brush.StatusBar.Background" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#FFF6DF" />
+        <GradientStop Offset="1" Color="#F8E3B4" />
+    </LinearGradientBrush>
+
+    <!-- Scrollbar -->
+    <SolidColorBrush x:Key="Brush.Scroll.Thumb" Color="#C9962B" />
+    <SolidColorBrush x:Key="Brush.Scroll.Track" Color="#14000000" />
+    <!-- Sidebar অলংকরণ: মেরুন-পটভূমির মণ্ডল-ছবি শুধু গাঢ় Sidebar-এ; অন্যথায় vector পদ্ম -->
+    <Visibility x:Key="Sidebar.OrnamentImageVisibility">Collapsed</Visibility>
+    <Visibility x:Key="Sidebar.OrnamentVectorVisibility">Visible</Visibility>
+</ResourceDictionary>

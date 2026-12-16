@@ -1,0 +1,39 @@
+<UserControl x:Class="SanatanDinpanjiPro.App.Views.InDevelopmentView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:SanatanDinpanjiPro.App.Controls"
+             xmlns:loc="clr-namespace:SanatanDinpanjiPro.App.Services">
+    <HeaderedContentControl Style="{StaticResource Card.Ornate}" ui:Ui.Icon="{Binding Item.Icon}" VerticalAlignment="Top" MaxWidth="760" Margin="6,20,6,6">
+        <HeaderedContentControl.Header>
+            <TextBlock Style="{StaticResource Text.CardHeader}">
+                <TextBlock.Text>
+                    <MultiBinding Converter="{StaticResource LocKey}">
+                        <Binding Path="Item.TitleKey" />
+                        <Binding Path="Language" Source="{x:Static loc:LocalizationService.Instance}" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </HeaderedContentControl.Header>
+        <Grid Margin="4,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Image Source="pack://application:,,,/Assets/Backgrounds/kalash.png" Width="150" Margin="0,0,20,0" RenderOptions.BitmapScalingMode="HighQuality">
+                <Image.OpacityMask>
+                    <RadialGradientBrush>
+                        <GradientStop Offset="0.7" Color="Black" />
+                        <GradientStop Offset="1" Color="Transparent" />
+                    </RadialGradientBrush>
+                </Image.OpacityMask>
+            </Image>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="{loc:Tr Page.InDevelopment.Title}" Style="{StaticResource Text.Headline}" />
+                <TextBlock Text="{loc:Tr Page.InDevelopment.Body}" Style="{StaticResource Text.Body}" Margin="0,10,0,0" />
+                <TextBlock Margin="0,12,0,0" Style="{StaticResource Text.Subtitle}">
+                    <Run Text="{loc:Tr Page.InDevelopment.Phase}" />: <Run Text="{Binding Item.PlannedPhase, Mode=OneWay, Converter={StaticResource LocalDigits}}" />
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+    </HeaderedContentControl>
+</UserControl>

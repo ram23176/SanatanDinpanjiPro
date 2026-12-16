@@ -1,0 +1,137 @@
+<UserControl x:Class="SanatanDinpanjiPro.App.Views.GalleryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:SanatanDinpanjiPro.App.Controls"
+             xmlns:loc="clr-namespace:SanatanDinpanjiPro.App.Services">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="0,0,6,10">
+            <TextBlock Text="{loc:Tr Gallery.Title}" Style="{StaticResource Text.Headline}" Margin="8,0,0,0" />
+            <TextBlock Text="{loc:Tr Gallery.Subtitle}" Style="{StaticResource Text.Caption}" Margin="8,2,0,6" />
+
+            <!-- থিম ও লেখার আকার -->
+            <HeaderedContentControl Style="{StaticResource Card.Ornate}" Header="{loc:Tr Gallery.Theme}" ui:Ui.Icon="{StaticResource Icon.Settings}">
+                <StackPanel>
+                    <ListBox ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme}" AutomationProperties.Name="Theme">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Width="140" Margin="4">
+                                    <Border Height="64" CornerRadius="8" BorderBrush="{DynamicResource Brush.Gold}" BorderThickness="1.5" ClipToBounds="True">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="30" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Background="{Binding Sidebar}" CornerRadius="7,0,0,7" />
+                                            <Border Grid.Column="1" Background="{Binding Body}" CornerRadius="0,7,7,0" />
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock HorizontalAlignment="Center" Margin="0,4,0,0" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource LocKey}">
+                                                <Binding Path="NameKey" />
+                                                <Binding Path="Language" Source="{x:Static loc:LocalizationService.Instance}" />
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Orientation="Horizontal" Margin="4,12,0,0">
+                        <TextBlock Text="{loc:Tr Gallery.FontSize}" Style="{StaticResource Text.Label}" Width="120" />
+                        <Slider Width="260" Minimum="0.85" Maximum="1.4" Value="{Binding FontScale}" SmallChange="0.05" LargeChange="0.1"
+                                VerticalAlignment="Center" AutomationProperties.Name="{loc:Tr Gallery.FontSize}" />
+                        <TextBlock Margin="12,0,0,0" Style="{StaticResource Text.Label}"
+                                   Text="{Binding FontScale, Converter={StaticResource LocalDigits}, ConverterParameter=0%}" />
+                    </StackPanel>
+                </StackPanel>
+            </HeaderedContentControl>
+
+            <!-- বোতাম: প্রতিটি বাস্তব কাজ করে -->
+            <HeaderedContentControl Style="{StaticResource Card.Ornate}" Header="{loc:Tr Gallery.Buttons}" ui:Ui.Icon="{StaticResource Icon.Star}">
+                <WrapPanel>
+                    <Button Style="{StaticResource Button.Primary}" Margin="4" Content="{loc:Tr Gallery.Btn.ResetTheme}" ui:Ui.Icon="{StaticResource Icon.Restore}" Command="{Binding ResetThemeCommand}" />
+                    <Button Style="{StaticResource Button.Saffron}" Margin="4" Content="{loc:Tr Gallery.Btn.ResetFont}" Command="{Binding ResetFontScaleCommand}" />
+                    <Button Style="{StaticResource Button.Gold}" Margin="4" Content="{loc:Tr Gallery.Btn.ToggleLanguage}" Command="{Binding ToggleLanguageCommand}" />
+                    <Button Style="{StaticResource Button.Secondary}" Margin="4" Content="{loc:Tr Gallery.Btn.Disabled}" IsEnabled="False" />
+                </WrapPanel>
+            </HeaderedContentControl>
+
+            <!-- Quick Action টাইল: মেনুর পাতায় নিয়ে যায় -->
+            <HeaderedContentControl Style="{StaticResource Card.Ornate}" Header="{loc:Tr Gallery.QuickAction}" ui:Ui.Icon="{StaticResource Icon.Sparkles}">
+                <UniformGrid Columns="8">
+                    <Button Style="{StaticResource ActionTile}" Content="{loc:Tr Gallery.Tile.Daily}" ui:Ui.Subtitle="{loc:Tr Gallery.Tile.Daily.Sub}" ui:Ui.Icon="{StaticResource Icon.Book}"
+                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="daily" />
+                    <Button Style="{StaticResource ActionTile}" Content="{loc:Tr Gallery.Tile.Festivals}" ui:Ui.Subtitle="{loc:Tr Gallery.Tile.Festivals.Sub}" ui:Ui.Icon="{StaticResource Icon.Lotus}"
+                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="festivals" />
+                    <Button Style="{StaticResource ActionTile}" Content="{loc:Tr Gallery.Tile.Vrats}" ui:Ui.Subtitle="{loc:Tr Gallery.Tile.Vrats.Sub}" ui:Ui.Icon="{StaticResource Icon.Kalash}"
+                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="vrats" />
+                    <Button Style="{StaticResource ActionTile}" Content="{loc:Tr Gallery.Tile.Muhurta}" ui:Ui.Subtitle="{loc:Tr Gallery.Tile.Muhurta.Sub}" ui:Ui.Icon="{StaticResource Icon.Hourglass}"
+                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="muhurta" />
+                    <Button Style="{StaticResource ActionTile}" Content="{loc:Tr Gallery.Tile.Converter}" ui:Ui.Subtitle="{loc:Tr Gallery.Tile.Converter.Sub}" ui:Ui.Icon="{StaticResource Icon.Swap}"
+                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="converter" />
+                    <Button Style="{StaticResource ActionTile}" Content="{loc:Tr Gallery.Tile.Alarm}" ui:Ui.Subtitle="{loc:Tr Gallery.Tile.Alarm.Sub}" ui:Ui.Icon="{StaticResource Icon.Bell}"
+                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="reminders" />
+                    <Button Style="{StaticResource ActionTile}" Content="{loc:Tr Gallery.Tile.Diary}" ui:Ui.Subtitle="{loc:Tr Gallery.Tile.Diary.Sub}" ui:Ui.Icon="{StaticResource Icon.Diary}"
+                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="diary" />
+                    <Button Style="{StaticResource ActionTile}" Content="{loc:Tr Gallery.Tile.Print}" ui:Ui.Subtitle="{loc:Tr Gallery.Tile.Print.Sub}" ui:Ui.Icon="{StaticResource Icon.Print}"
+                            Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="print" />
+                </UniformGrid>
+            </HeaderedContentControl>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- ইনপুট -->
+                <HeaderedContentControl Style="{StaticResource Card.Ornate}" Header="{loc:Tr Gallery.Inputs}" ui:Ui.Icon="{StaticResource Icon.Diary}">
+                    <StackPanel>
+                        <TextBox ui:Ui.Placeholder="{loc:Tr Gallery.Sample.Placeholder}" Text="{Binding SampleText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+                        <ComboBox ItemsSource="{Binding SampleItems}" SelectedIndex="0" Margin="0,0,0,8" />
+                        <WrapPanel Margin="0,0,0,8">
+                            <RadioButton Content="{loc:Tr Gallery.Sample.Hour12}" IsChecked="True" Margin="0,0,18,0" GroupName="g1" />
+                            <RadioButton Content="{loc:Tr Gallery.Sample.Hour24}" GroupName="g1" />
+                        </WrapPanel>
+                        <CheckBox Content="{loc:Tr Gallery.Sample.Check1}" IsChecked="True" Margin="0,0,0,6" />
+                        <CheckBox Content="{loc:Tr Gallery.Sample.Check2}" Margin="0,0,0,8" />
+                        <CheckBox Style="{StaticResource Toggle.Switch}" IsChecked="{Binding SampleToggle}" Margin="0,0,0,8">
+                            <TextBlock Text="{loc:Tr Gallery.Sample.Toggle}" />
+                        </CheckBox>
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Margin="10,0,0,0" Style="{StaticResource Text.Label}"
+                                       Text="{Binding SampleVolume, Converter={StaticResource LocalDigits}, ConverterParameter=F0}" />
+                            <Slider Minimum="0" Maximum="100" Value="{Binding SampleVolume}" />
+                        </DockPanel>
+                        <ProgressBar Value="{Binding SampleVolume}" Maximum="100" Margin="0,10,0,0" />
+                    </StackPanel>
+                </HeaderedContentControl>
+
+                <!-- কার্ড ও যুক্তাক্ষর -->
+                <StackPanel Grid.Column="1">
+                    <UniformGrid Columns="2">
+                        <HeaderedContentControl Style="{StaticResource Card.Info}" Header="{loc:Tr Gallery.Sample.CardHeader}" Content="{loc:Tr Gallery.Sample.CardValue}" ui:Ui.Icon="{StaticResource Icon.Calendar}" />
+                        <HeaderedContentControl Style="{StaticResource Card.Info}" Header="{loc:Tr Gallery.Sample.CardHeader2}" Content="{loc:Tr Gallery.Sample.CardValue2}" ui:Ui.Icon="{StaticResource Icon.Lotus}" />
+                    </UniformGrid>
+                    <TextBlock Text="{loc:Tr Gallery.Sample.Note}" Style="{StaticResource Text.Caption}" Margin="10,0,0,4" />
+                    <HeaderedContentControl Style="{StaticResource Card.Ornate}" Header="{loc:Tr Gallery.Typography}" ui:Ui.Icon="{StaticResource Icon.Book}">
+                        <StackPanel>
+                            <TextBlock FontWeight="Regular" Style="{StaticResource Text.Body}" Text="Regular — ক্ষ জ্ঞ ঞ্জ ন্ত্র স্ত্র ষ্ণ হ্ম ঙ্ক্ষ শ্রী দ্ব্য ক্ত্র ৎ ঁ" />
+                            <TextBlock FontWeight="Medium" Style="{StaticResource Text.Body}" Text="Medium — জ্যৈষ্ঠ, অগ্রহায়ণ, উত্তরাষাঢ়া, পূর্বাহ্ণ" />
+                            <TextBlock FontWeight="SemiBold" Style="{StaticResource Text.Body}" Text="SemiBold — শ্রীশ্রী দুর্গাপূজা, সংক্রান্তি, কৃষ্ণপক্ষ" />
+                            <TextBlock FontWeight="Bold" Style="{StaticResource Text.Body}" Text="Bold — বিষ্কম্ভ, ব্যতীপাত, কিংস্তুঘ্ন, চতুষ্পদ" />
+                            <TextBlock FontWeight="Black" Style="{StaticResource Text.Body}" Text="Black — সনাতন দিনপঞ্জি · ১২৩৪৫৬৭৮৯০" />
+                            <TextBlock Style="{StaticResource Text.Body}" Text="Latin fallback — Sanatan Dinpanji Pro, 2026 (Segoe UI)" />
+                        </StackPanel>
+                    </HeaderedContentControl>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

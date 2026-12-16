@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>SanatanDinpanjiPro</AssemblyName>
+    <RootNamespace>SanatanDinpanjiPro.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- WFO0003: WinForms-এর পরামর্শ; এটি WPF অ্যাপ, তাই PerMonitorV2 DPI app.manifest-এই থাকবে -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <ApplicationIcon>..\..\Assets\Logos\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- Repo-র Assets/ ফোল্ডারই একমাত্র উৎস; Build-এ WPF Resource হিসেবে যুক্ত (pack://application:,,,/Assets/...) -->
+  <ItemGroup>
+    <Resource Include="..\..\Assets\Logos\*.png;..\..\Assets\Logos\*.ico" LinkBase="Assets\Logos" />
+    <Resource Include="..\..\Assets\Backgrounds\*.png" LinkBase="Assets\Backgrounds" />
+    <Resource Include="..\..\Assets\Icons\**\*.png" LinkBase="Assets\Icons" />
+    <Resource Include="..\..\Assets\Deities\*.png;..\..\Assets\Deities\*.jpg" LinkBase="Assets\Deities" />
+    <Resource Include="..\..\Assets\Fonts\*.ttf" LinkBase="Assets\Fonts" />
+    <None Include="..\..\Assets\Fonts\OFL.txt" Link="Licenses\NotoSansBengali-OFL.txt" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Localization\*.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SanatanDinpanjiPro.Core\SanatanDinpanjiPro.Core.csproj" />
+    <ProjectReference Include="..\SanatanDinpanjiPro.Calendar\SanatanDinpanjiPro.Calendar.csproj" />
+    <ProjectReference Include="..\SanatanDinpanjiPro.Infrastructure\SanatanDinpanjiPro.Infrastructure.csproj" />
+    <ProjectReference Include="..\SanatanDinpanjiPro.Widgets\SanatanDinpanjiPro.Widgets.csproj" />
+  </ItemGroup>
+
+  <!-- WinForms শুধু System Tray (NotifyIcon)-এর জন্য; WPF নামের সঙ্গে সংঘাত এড়াতে implicit using বাদ -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,24 @@
+﻿<Application x:Class="SanatanDinpanjiPro.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:SanatanDinpanjiPro.App.ViewModels"
+             xmlns:views="clr-namespace:SanatanDinpanjiPro.App.Views"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- [0] সক্রিয় Palette — ThemeService রানটাইমে বদলায় -->
+                <ResourceDictionary Source="Themes/Palette.Golden.xaml" />
+                <ResourceDictionary Source="Themes/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- ViewModel → View -->
+            <DataTemplate DataType="{x:Type vm:InDevelopmentViewModel}">
+                <views:InDevelopmentView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:GalleryViewModel}">
+                <views:GalleryView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
