@@ -7,9 +7,9 @@ SanatanDinpanjiPro.sln
 src/
   SanatanDinpanjiPro.Core            net10.0          Domain Model, Interface, Localization abstraction (UI-নিরপেক্ষ)
   SanatanDinpanjiPro.Calendar        net10.0          Astronomy + Panchang + Calendar systems + Festival/Vrat rule engine
-  SanatanDinpanjiPro.Infrastructure  net10.0          EF Core SQLite, Repository, Backup, Crypto, Logging, Settings
+  SanatanDinpanjiPro.Infrastructure  net10.0          EF Core SQLite, Repository, Backup, Crypto, Logging, Settings, অফলাইন Gazetteer, Windows ShellLink
   SanatanDinpanjiPro.Widgets         net10.0-windows  Desktop Widget Window ও Widget ViewModel (WPF)
-  SanatanDinpanjiPro.App             net10.0-windows  WPF Shell, Views, ViewModels, Theme, Tray, Alarm host
+  SanatanDinpanjiPro.App             net10.0-windows10.0.19041.0 (min 10.0.17763)  WPF Shell, Views, ViewModels, Theme, Tray, Alarm host — Windows Location API-র জন্য (D-018)
 tests/
   UnitTests                          Core/Infrastructure Unit Test (xUnit)
   CalendarTests                      Astronomy ও Panchang Accuracy Test (রেফারেন্স ডেটাসহ)
@@ -73,6 +73,18 @@ SanatanDinpanjiPro.App/
 ```
 
 Navigation: Shell-এ `ContentControl` + DataTemplate (ViewModel → View) + Fade/Slide Transition।
+
+### Startup ক্রম (Phase 4-এ বাস্তবায়িত)
+
+```
+App.OnStartup ─► Host (DI) ─► SplashWindow (--tray হলে নয়)
+   StartupPipeline: Database (Migration + quick_check) → Settings → Calendar Engine (আজকের প্রকৃত পঞ্জিকা) → [প্রথমবার] Gazetteer
+   নষ্ট DB → সম্মতি নিয়ে সরিয়ে রেখে নতুন (D-021)
+   ─► FirstRunCompletedAt নেই? → FirstRunWindow (৩ ধাপ; বাতিল = App বন্ধ, কিছু সংরক্ষিত হয় না)
+   ─► ShellWindow (AppState: পছন্দ + সক্রিয় অবস্থান; পরিবর্তন সঙ্গে সঙ্গে SQLite-এ)
+```
+
+Command-line: `--data-dir=<পথ>` (আলাদা ডেটা ফোল্ডার), `--tray`, `--setup` (Setup আবার দেখানো), `--theme=`, `--lang=`, `--page=` (শেষ তিনটি শুধু সেই Session-এর জন্য, সংরক্ষিত হয় না)।
 
 ## ৪. Background Process
 

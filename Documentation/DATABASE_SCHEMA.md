@@ -7,9 +7,11 @@
 
 | টেবিল | প্রধান কলাম | Index / FK / Validation |
 |---|---|---|
-| **AppSettings** | Key (PK, TEXT), Value (TEXT), UpdatedAt | Key ≤ 100 অক্ষর |
-| **UserProfiles** | Name, Language (bn/en), DefaultCalendarSystem, Theme, TimeFormat, WeekStartDay, LocationId→Locations, IsActive | FK LocationId; একটিমাত্র IsActive=1 (Partial Unique Index) |
-| **Locations** | NameBn, NameEn, Country, State, District, City, Latitude, Longitude, ElevationM, TimeZoneId, IsBuiltIn | Lat −90..90, Lon −180..180 (CHECK); Index (Country, State, City) |
+| **AppSettings** ✅ | Key (PK, TEXT), Value (TEXT), UpdatedAt | Key ≤ 100 অক্ষর। ব্যবহৃত Key: SchemaVersion, Language, Theme, FontScale, TimeFormat, CalculationMethod, DefaultCalendar, StartWithWindows, KeepRunningInTray, DesktopWidgetEnabled, AlarmNotificationsEnabled, FirstRunCompletedAt, ActiveLocationId |
+| **UserProfiles** | Name, Language (bn/en), DefaultCalendarSystem, Theme, TimeFormat, WeekStartDay, LocationId→Locations, IsActive | FK LocationId; একটিমাত্র IsActive=1 (Partial Unique Index) — একাধিক প্রোফাইল দরকার হলে; বর্তমানে একক ব্যবহারকারীর পছন্দ AppSettings-এ (D-016) |
+| **Locations** ✅ | GeoNameId (NULL = নিজে লেখা স্থান), CountryCode, CountryEn/Bn, StateEn/Bn, DistrictEn/Bn, NameEn/Bn, Latitude, Longitude, ElevationM, TimeZoneId (IANA), IsBuiltIn, CreatedAt, UpdatedAt | CHECK: Lat −90..90, Lon −180..180, Elevation −500..9000, TimeZoneId খালি নয়; Index (CountryCode, StateEn, NameEn), Index GeoNameId |
+
+✅ = Migration `InitialCreate` (Phase 4)-এ তৈরি। বাকি টেবিল নিজ নিজ Phase-এ নতুন Migration হিসেবে যুক্ত হবে।
 | **CalendarCache** | LocationId, GregorianDate, System, Year, Month, Day, MonthName, PayloadJson, EngineVersion | Unique (LocationId, GregorianDate, System, EngineVersion) |
 | **PanchangCache** | LocationId, GregorianDate, Method, PayloadJson (তিথি/নক্ষত্র/যোগ/করণ + শুরু-শেষ), EngineVersion, ComputedAt | Unique (LocationId, GregorianDate, Method, EngineVersion) |
 | **FestivalRules** | Code (Unique), NameBn, NameEn, RuleType (SolarDate/LunarTithi/Sankranti/Fixed), RuleJson, Tradition (Smarta/Vaishnava/General), SourceNote, IsVerified, IsBuiltIn | Code Unique |

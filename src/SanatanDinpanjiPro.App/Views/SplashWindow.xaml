@@ -1,0 +1,246 @@
+<Window x:Class="SanatanDinpanjiPro.App.Views.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:SanatanDinpanjiPro.App.Services"
+        Title="{loc:Tr App.NameFull}"
+        Width="984" Height="664" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen" ShowInTaskbar="True"
+        FontFamily="{StaticResource Font.Bengali}" UseLayoutRounding="True">
+    <!-- Splash সবসময় মূল ব্র্যান্ড রঙে (Reference 05_Splash_Screen) — থিম-নিরপেক্ষ -->
+    <Window.Resources>
+        <SolidColorBrush x:Key="Splash.Maroon" Color="#800000" />
+        <SolidColorBrush x:Key="Splash.DeepMaroon" Color="#4A0000" />
+        <SolidColorBrush x:Key="Splash.Gold" Color="#D4AF37" />
+        <SolidColorBrush x:Key="Splash.BrightGold" Color="#FFD700" />
+        <SolidColorBrush x:Key="Splash.Cream" Color="#FFF5DC" />
+        <LinearGradientBrush x:Key="Splash.GoldEdge" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0" Color="#FFE58A" />
+            <GradientStop Offset="0.5" Color="#C9962B" />
+            <GradientStop Offset="1" Color="#FFE58A" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="Splash.Band" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0" Color="#8E0B0B" />
+            <GradientStop Offset="1" Color="#4A0000" />
+        </LinearGradientBrush>
+        <Style x:Key="Splash.Status" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#F6E7C1" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <Border Margin="12" CornerRadius="18" BorderThickness="3" BorderBrush="{StaticResource Splash.GoldEdge}" Background="{StaticResource Splash.DeepMaroon}">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="18" ShadowDepth="3" Opacity="0.45" Color="#2A0000" />
+        </Border.Effect>
+        <Grid x:Name="Root">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="118" />
+            </Grid.RowDefinitions>
+
+            <!-- উপরের পট্টি: অ্যাপ লোগো, প্ল্যাটফর্ম ও Creative Coading -->
+            <Border Grid.Row="0" Background="{StaticResource Splash.Band}" BorderBrush="{StaticResource Splash.Gold}" BorderThickness="0,0,0,1.5">
+                <DockPanel Margin="18,0" LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="pack://application:,,,/Assets/Logos/app-logo-64.png" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <TextBlock Margin="10,0,0,0" Text="{loc:Tr Splash.Platform}" Foreground="{StaticResource Splash.Cream}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="pack://application:,,,/Assets/Logos/creative-coading.png" Width="32" Height="32" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Creative Coading" Foreground="White" FontSize="17" FontWeight="SemiBold" FontFamily="Segoe UI" />
+                            <TextBlock Text="Software • Apps • Web • IT Solutions" Foreground="#E9D9B0" FontSize="9.5" FontFamily="Segoe UI" />
+                        </StackPanel>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- মূল চিত্র -->
+            <Grid Grid.Row="1" ClipToBounds="True">
+                <Grid.Background>
+                    <RadialGradientBrush Center="0.5,0.2" GradientOrigin="0.5,0.15" RadiusX="0.75" RadiusY="0.95">
+                        <GradientStop Offset="0" Color="#FFFDF0" />
+                        <GradientStop Offset="0.4" Color="#FFE9AE" />
+                        <GradientStop Offset="1" Color="#F1A852" />
+                    </RadialGradientBrush>
+                </Grid.Background>
+
+                <!-- রাধাকৃষ্ণ (বাঁদিকে, ডানে মিলিয়ে যায়) -->
+                <Border Width="400" HorizontalAlignment="Left">
+                    <Border.Background>
+                        <ImageBrush ImageSource="pack://application:,,,/Assets/Deities/radhakrishna-golden-sunrise.jpg"
+                                    Viewbox="0.22,0,0.58,1" ViewboxUnits="RelativeToBoundingBox" Stretch="UniformToFill" AlignmentX="Center" AlignmentY="Top" />
+                    </Border.Background>
+                    <Border.OpacityMask>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0" Color="Black" />
+                            <GradientStop Offset="0.68" Color="Black" />
+                            <GradientStop Offset="1" Color="Transparent" />
+                        </LinearGradientBrush>
+                    </Border.OpacityMask>
+                </Border>
+
+                <!-- মন্দির (ডানদিকে, বাঁয়ে মিলিয়ে যায়) -->
+                <Image Source="pack://application:,,,/Assets/Backgrounds/temple-large.png" Width="330" Stretch="UniformToFill"
+                       HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,18,0,0" RenderOptions.BitmapScalingMode="HighQuality">
+                    <Image.OpacityMask>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0" Color="Transparent" />
+                            <GradientStop Offset="0.35" Color="Black" />
+                        </LinearGradientBrush>
+                    </Image.OpacityMask>
+                </Image>
+
+                <!-- নাম ও ট্যাগলাইন -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,6,0,0">
+                    <Image Source="pack://application:,,,/Assets/Icons/om-emblem.png" Height="104" RenderOptions.BitmapScalingMode="HighQuality">
+                        <Image.OpacityMask>
+                            <RadialGradientBrush RadiusX="0.5" RadiusY="0.5">
+                                <GradientStop Offset="0.8" Color="Black" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Image.OpacityMask>
+                    </Image>
+                    <TextBlock Text="{loc:Tr App.Name}" FontSize="60" FontWeight="Black" HorizontalAlignment="Center" Margin="0,-6,0,0">
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Offset="0" Color="#A0101A" />
+                                <GradientStop Offset="1" Color="#6A0000" />
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="#FFF6D0" BlurRadius="10" ShadowDepth="0" Opacity="1" />
+                        </TextBlock.Effect>
+                    </TextBlock>
+                    <Border HorizontalAlignment="Center" Margin="0,2,0,0" CornerRadius="22" Padding="22,0,22,3" BorderThickness="2.5"
+                            BorderBrush="{StaticResource Splash.GoldEdge}" Background="{StaticResource Splash.Band}">
+                        <TextBlock Text="Pro" FontFamily="Georgia" FontWeight="Bold" FontSize="34" Foreground="{StaticResource Splash.BrightGold}" />
+                    </Border>
+                    <Border HorizontalAlignment="Center" Margin="0,12,0,0" CornerRadius="6" Padding="20,4,20,6" BorderThickness="1.5"
+                            BorderBrush="{StaticResource Splash.Gold}" Background="{StaticResource Splash.Band}">
+                        <TextBlock Text="{loc:Tr App.Tagline}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource Splash.Cream}" />
+                    </Border>
+                </StackPanel>
+
+                <!-- নিচের অলংকরণ: পঞ্জিকা, কলস, প্রদীপ -->
+                <Grid VerticalAlignment="Bottom" Height="140" Margin="0,0,0,-4">
+                    <Image Source="pack://application:,,,/Assets/Backgrounds/panjika-books.png" Width="200" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                           Margin="0,0,330,6" RenderOptions.BitmapScalingMode="HighQuality" OpacityMask="{StaticResource Mask.Feather}" />
+                    <Image Source="pack://application:,,,/Assets/Backgrounds/kalash.png" Height="140" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                           RenderOptions.BitmapScalingMode="HighQuality" OpacityMask="{StaticResource Mask.Feather}" />
+                    <Image Source="pack://application:,,,/Assets/Backgrounds/diya.png" Height="96" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                           Margin="290,0,0,6" RenderOptions.BitmapScalingMode="HighQuality" OpacityMask="{StaticResource Mask.Feather}" />
+                </Grid>
+
+                <!-- আজকের প্রকৃত তারিখ (পঞ্জিকা ইঞ্জিন থেকে) — Reference-এর ডেস্ক-ক্যালেন্ডারের স্থানে -->
+                <Grid HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,34,14" Width="168"
+                      AutomationProperties.Name="Today">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Opacity" Value="0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding TodayVisible}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.35" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Border Margin="0,8,0,0" CornerRadius="8" Background="#FFFDF6" BorderBrush="{StaticResource Splash.Gold}" BorderThickness="1.5">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.35" Color="#5A2A00" />
+                        </Border.Effect>
+                        <StackPanel>
+                            <Border Background="{StaticResource Splash.Band}" CornerRadius="7,7,0,0" Padding="6,6,6,4">
+                                <TextBlock Text="{Binding TodayMonth}" Foreground="{StaticResource Splash.BrightGold}" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="{Binding TodayDay}" Foreground="{StaticResource Splash.Maroon}" FontWeight="Black" FontSize="40" HorizontalAlignment="Center" Margin="0,-2,0,-6" />
+                            <TextBlock Text="{Binding TodayVara}" Foreground="#5A3A1A" FontWeight="SemiBold" FontSize="13" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding TodayTithi}" Foreground="#B35A00" FontSize="12" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding TodayGregorian}" Foreground="#5A3A1A" FontSize="11.5" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                        </StackPanel>
+                    </Border>
+                    <!-- ডেস্ক-ক্যালেন্ডারের আংটা -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Ellipse Width="12" Height="18" Stroke="{StaticResource Splash.Gold}" StrokeThickness="3" Margin="0,0,70,0" />
+                        <Ellipse Width="12" Height="18" Stroke="{StaticResource Splash.Gold}" StrokeThickness="3" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <!-- প্রকৃত অগ্রগতি -->
+            <Border Grid.Row="2" Background="{StaticResource Splash.Band}" BorderBrush="{StaticResource Splash.Gold}" BorderThickness="0,1.5,0,0" CornerRadius="0,0,15,15">
+                <Grid Margin="24,10,24,10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="{Binding StatusText}" Foreground="White" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"
+                               AutomationProperties.LiveSetting="Polite" />
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="56,8,0,0">
+                        <ProgressBar Width="560" Height="18" Minimum="0" Maximum="100" Value="{Binding Percent, Mode=OneWay}"
+                                     AutomationProperties.Name="{loc:Tr Splash.Progress}">
+                            <ProgressBar.Template>
+                                <ControlTemplate TargetType="ProgressBar">
+                                    <Border CornerRadius="9" BorderThickness="1.5" BorderBrush="{StaticResource Splash.Gold}" Background="#3A0000">
+                                        <Grid x:Name="PART_Track" Margin="2">
+                                            <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="7">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <GradientStop Offset="0" Color="#FFF1A6" />
+                                                        <GradientStop Offset="0.5" Color="#F2C230" />
+                                                        <GradientStop Offset="1" Color="#C9962B" />
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </ControlTemplate>
+                            </ProgressBar.Template>
+                        </ProgressBar>
+                        <TextBlock Text="{Binding PercentText}" Width="56" Margin="12,0,0,0" Foreground="{StaticResource Splash.BrightGold}" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <DockPanel Grid.Row="2" Margin="0,10,0,0" VerticalAlignment="Bottom">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding VersionText}" Style="{StaticResource Splash.Status}" Foreground="{StaticResource Splash.Gold}" />
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="9" Height="9" Margin="0,0,7,0" VerticalAlignment="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="#8C6A5A" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding DatabaseReady}" Value="True">
+                                                <Setter Property="Fill" Value="#7CD67C" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding DatabaseText}" Style="{StaticResource Splash.Status}" />
+                            <Ellipse Width="9" Height="9" Margin="28,0,7,0" VerticalAlignment="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="#8C6A5A" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding EngineReady}" Value="True">
+                                                <Setter Property="Fill" Value="#7CD67C" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding EngineText}" Style="{StaticResource Splash.Status}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

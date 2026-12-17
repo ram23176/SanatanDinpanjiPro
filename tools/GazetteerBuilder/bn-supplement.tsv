@@ -1,0 +1,211 @@
+# GeoNames-এ যেসব স্থানের বাংলা নাম নেই বা অসঙ্গত, সেগুলোর প্রচলিত বাংলা বানান (সম্পাদিত)।
+# এখানে শুধু নাম — স্থানাঙ্ক, উচ্চতা ও Time Zone সবসময় GeoNames থেকে আসে।
+# এখানকার নাম GeoNames-এর বাংলা নামের উপর অগ্রাধিকার পায়।
+# ফরম্যাট (Tab দিয়ে আলাদা):
+#   A1  <admin1 key>  <বাংলা>
+#   A2  <admin2 key>  <বাংলা>
+#   C   <দেশ বা admin1 key>  <GeoNames asciiname>  <বাংলা>
+# ---------- রাজ্য / বিভাগ ----------
+A1	BD.H	ময়মনসিংহ
+A1	BD.84	চট্টগ্রাম
+A1	IN.37	ছত্তিশগড়
+A1	IN.52	দাদরা ও নগর হাভেলি এবং দমন ও দিউ
+# ---------- পশ্চিমবঙ্গের জেলা ----------
+A2	IN.28.327	দার্জিলিং
+A2	IN.28.328	জলপাইগুড়ি
+A2	IN.28.329	কোচবিহার
+A2	IN.28.336	নদিয়া
+A2	IN.28.337	উত্তর ২৪ পরগনা
+A2	IN.28.338	হুগলি
+A2	IN.28.341	হাওড়া
+A2	IN.28.342	কলকাতা
+A2	IN.28.343	দক্ষিণ ২৪ পরগনা
+A2	IN.28.344	পশ্চিম মেদিনীপুর
+A2	IN.28.345	পূর্ব মেদিনীপুর
+A2	IN.28.664	আলিপুরদুয়ার
+A2	IN.28.702	কালিম্পং
+A2	IN.28.703	ঝাড়গ্রাম
+A2	IN.28.704	পশ্চিম বর্ধমান
+# ---------- বাংলাদেশের জেলা ----------
+A2	BD.81.3026	ঢাকা
+A2	BD.81.3033	গাজীপুর
+A2	BD.81.3048	কিশোরগঞ্জ
+A2	BD.81.3054	মাদারীপুর
+A2	BD.81.3056	মানিকগঞ্জ
+A2	BD.81.3086	শরীয়তপুর
+A2	BD.81.3093	টাঙ্গাইল
+A2	BD.82.4001	বাগেরহাট
+A2	BD.82.4018	চুয়াডাঙ্গা
+A2	BD.82.4041	যশোর
+A2	BD.82.4044	ঝিনাইদহ
+A2	BD.82.4055	মাগুরা
+A2	BD.83.5010	বগুড়া
+A2	BD.83.5064	নওগাঁ
+A2	BD.83.5069	নাটোর
+A2	BD.83.5070	চাঁপাইনবাবগঞ্জ
+A2	BD.83.5088	সিরাজগঞ্জ
+A2	BD.84.2012	ব্রাহ্মণবাড়িয়া
+A2	BD.84.2022	কক্সবাজার
+A2	BD.84.2084	রাঙ্গামাটি
+A2	BD.85.1042	ঝালকাঠি
+A2	BD.85.1078	পটুয়াখালী
+A2	BD.87.5527	দিনাজপুর
+A2	BD.87.5532	গাইবান্ধা
+A2	BD.87.5549	কুড়িগ্রাম
+A2	BD.87.5573	নীলফামারী
+A2	BD.87.5577	পঞ্চগড়
+A2	BD.87.5585	রংপুর
+A2	BD.87.5594	ঠাকুরগাঁও
+A2	BD.H.3072	নেত্রকোনা
+# ---------- পশ্চিমবঙ্গের শহর ----------
+C	IN.28	Alipur Duar	আলিপুরদুয়ার
+C	IN.28	Arambagh	আরামবাগ
+C	IN.28	Ashoknagar Kalyangarh	অশোকনগর কল্যাণগড়
+C	IN.28	Baidyabati	বৈদ্যবাটী
+C	IN.28	Bankra	বাঁকড়া
+C	IN.28	Baruipur	বারুইপুর
+C	IN.28	Basirhat City	বসিরহাট
+C	IN.28	Bhadreswar	ভদ্রেশ্বর
+C	IN.28	Bhatpara	ভাটপাড়া
+C	IN.28	Bishnupur	বিষ্ণুপুর
+C	IN.28	Budge Budge	বজবজ
+C	IN.28	Bali	বালি
+C	IN.28	Balurghat	বালুরঘাট
+C	IN.28	Bankura	বাঁকুড়া
+C	IN.28	Bansbaria	বাঁশবেড়িয়া
+C	IN.28	Barakpur	ব্যারাকপুর
+C	IN.28	Barasat	বারাসত
+C	IN.28	Contai	কাঁথি
+C	IN.28	Dam Dam	দমদম
+C	IN.28	Dhulian	ধুলিয়ান
+C	IN.28	Darjiling	দার্জিলিং
+C	IN.28	Gangarampur	গঙ্গারামপুর
+C	IN.28	Ghatal	ঘাটাল
+C	IN.28	Goyerkata	গয়েরকাটা
+C	IN.28	Haldia	হলদিয়া
+C	IN.28	Hugli	হুগলি
+C	IN.28	Habra	হাবড়া
+C	IN.28	Halisahar	হালিশহর
+C	IN.28	Islampur	ইসলামপুর
+C	IN.28	Jaigaon	জয়গাঁ
+C	IN.28	Jalpaiguri	জলপাইগুড়ি
+C	IN.28	Jangipur	জঙ্গিপুর
+C	IN.28	Jhargram	ঝাড়গ্রাম
+C	IN.28	Jamuria	জামুড়িয়া
+C	IN.28	Kalyani	কল্যাণী
+C	IN.28	Khardah	খড়দহ
+C	IN.28	Koch Bihar	কোচবিহার
+C	IN.28	Konnagar	কোন্নগর
+C	IN.28	Kulti	কুলটি
+C	IN.28	Kaliyaganj	কালিয়াগঞ্জ
+C	IN.28	Kalna	কালনা
+C	IN.28	Kamarhati	কামারহাটি
+C	IN.28	Kanchrapara	কাঁচরাপাড়া
+C	IN.28	Kandi	কান্দি
+C	IN.28	Katoya	কাটোয়া
+C	IN.28	Maheshtala	মহেশতলা
+C	IN.28	Medinipur	মেদিনীপুর
+C	IN.28	Naihati	নৈহাটি
+C	IN.28	Naksalbari	নকশালবাড়ি
+C	IN.28	Navadwip	নবদ্বীপ
+C	IN.28	Puruliya	পুরুলিয়া
+C	IN.28	Panihati	পানিহাটি
+C	IN.28	Rajpur Sonarpur	রাজপুর সোনারপুর
+C	IN.28	Rampur Hat	রামপুরহাট
+C	IN.28	Rishra	রিষড়া
+C	IN.28	Raiganj	রায়গঞ্জ
+C	IN.28	Ranaghat	রানাঘাট
+C	IN.28	Raniganj	রানীগঞ্জ
+C	IN.28	Shrirampur	শ্রীরামপুর
+C	IN.28	Shyamnagar	শ্যামনগর
+C	IN.28	Shantipur	শান্তিপুর
+C	IN.28	Siuri	সিউড়ি
+C	IN.28	Titagarh	টিটাগড়
+C	IN.28	Uluberiya	উলুবেড়িয়া
+# ---------- বাংলাদেশের শহর ----------
+C	BD	Azimpur	আজিমপুর
+C	BD	Bhatara	ভাটারা
+C	BD	Faridpur	ফরিদপুর
+C	BD	Gopalganj	গোপালগঞ্জ
+C	BD	Gulshan	গুলশান
+C	BD	Kafrul	কাফরুল
+C	BD	Kaliakair	কালিয়াকৈর
+C	BD	Kishorganj	কিশোরগঞ্জ
+C	BD	Kasipur	কাশীপুর
+C	BD	Madaripur	মাদারীপুর
+C	BD	Motijheel	মতিঝিল
+C	BD	Manikganj	মানিকগঞ্জ
+C	BD	Narayanganj	নারায়ণগঞ্জ
+C	BD	Narsingdi	নরসিংদী
+C	BD	Nagarpur	নাগরপুর
+C	BD	Paltan	পল্টন
+C	BD	Palang	পালং
+C	BD	Sonargaon	সোনারগাঁও
+C	BD	Sripur	শ্রীপুর
+C	BD	Tangail	টাঙ্গাইল
+C	BD	Tungipara	টুঙ্গিপাড়া
+C	BD	Jessore	যশোর
+C	BD	Kushtia	কুষ্টিয়া
+C	BD	Satkhira	সাতক্ষীরা
+C	BD	Ishwardi	ঈশ্বরদী
+C	BD	Joypur Hat	জয়পুরহাট
+C	BD	Mohammadpur	মোহাম্মদপুর
+C	BD	Natore	নাটোর
+C	BD	Nawabganj	নবাবগঞ্জ
+C	BD	Puthia	পুঠিয়া
+C	BD	Pabna	পাবনা
+C	BD	Par Naogaon	নওগাঁ
+C	BD	Shibganj	শিবগঞ্জ
+C	BD	Shahzadpur	শাহজাদপুর
+C	BD	Ashuganj City	আশুগঞ্জ
+C	BD	Brahmanbaria	ব্রাহ্মণবাড়িয়া
+C	BD	Bandarban	বান্দরবান
+C	BD	Chandpur	চাঁদপুর
+C	BD	Cox's Bazar	কক্সবাজার
+C	BD	Hathazari	হাটহাজারী
+C	BD	Karnaphuli	কর্ণফুলী
+C	BD	Khagrachhari	খাগড়াছড়ি
+C	BD	Laksham	লাকসাম
+C	BD	Maijdi	মাইজদী
+C	BD	Patiya	পটিয়া
+C	BD	Rangamati	রাঙ্গামাটি
+C	BD	Raipur	রায়পুর
+C	BD	Ramganj	রামগঞ্জ
+C	BD	Sandwip	সন্দ্বীপ
+C	BD	Satkania	সাতকানিয়া
+C	BD	Patuakhali	পটুয়াখালী
+C	BD	Pirojpur	পিরোজপুর
+C	BD	Maulavi Bazar	মৌলভীবাজার
+C	BD	Sunamganj	সুনামগঞ্জ
+C	BD	Lalmonirhat	লালমনিরহাট
+C	BD	Thakurgaon	ঠাকুরগাঁও
+C	BD	Habirbari	হবিরবাড়ি
+C	BD	Jamirdia	জামিরদিয়া
+C	BD	Sarishabari	সরিষাবাড়ী
+C	BD	Sherpur	শেরপুর
+# ---------- ভারতের প্রধান শহর ও তীর্থস্থান ----------
+C	IN.36	Varanasi	বারাণসী
+C	IN.36	Prayagraj	প্রয়াগরাজ
+C	IN.36	Mathura	মথুরা
+C	IN.36	Vrindavan	বৃন্দাবন
+C	IN.36	Kanpur	কানপুর
+C	IN.36	Agra	আগ্রা
+C	IN.39	Haridwar	হরিদ্বার
+C	IN.39	Rishikesh	ঋষিকেশ
+C	IN.21	Puri	পুরী
+C	IN.09	Surat	সুরাট
+C	IN.09	Dwarka	দ্বারকা
+C	IN.25	Coimbatore	কোয়েম্বাটুর
+C	IN.25	Madurai	মাদুরাই
+C	IN.25	Rameswaram	রামেশ্বরম
+C	IN.23	Ludhiana	লুধিয়ানা
+C	IN.38	Dhanbad	ধানবাদ
+C	IN.38	Bokaro	বোকারো
+C	IN.34	Gaya	গয়া
+C	IN.34	Bodh Gaya	বোধগয়া
+C	IN.02	Visakhapatnam	বিশাখাপত্তনম
+C	IN.02	Tirupati	তিরুপতি
+C	IN.16	Thane	থানে
+C	IN.35	Gwalior	গোয়ালিয়র
+C	IN.35	Ujjain	উজ্জয়িনী
+C	IN.12	Jammu	জম্মু

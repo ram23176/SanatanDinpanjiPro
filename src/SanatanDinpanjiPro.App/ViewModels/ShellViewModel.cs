@@ -12,25 +12,35 @@ public sealed partial class ShellViewModel : ObservableObject
 {
     private readonly IPanchangService _panchang;
     private readonly ThemeService _theme;
+    private readonly AppState _state;
     private readonly DispatcherTimer _clock;
     private readonly Dictionary<string, object> _pages = new();
     private DateOnly _statusDate;
 
-    public ShellViewModel(IPanchangService panchang, ThemeService theme)
+    public ShellViewModel(IPanchangService panchang, ThemeService theme, AppState state)
     {
         _panchang = panchang;
         _theme = theme;
-        Location = GeoLocation.Kolkata; // Phase 4-এ First Run Setup থেকে আসবে
+        _state = state;
 
         _clock = new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Background, (_, _) => Tick(), Dispatcher.CurrentDispatcher);
-        LocalizationService.Instance.LanguageChanged += (_, _) => { _statusDate = default; Tick(); };
+        LocalizationService.Instance.LanguageChanged += (_, _) => { OnPropertyChanged(nameof(LanguageIndex)); RefreshStatus(); };
+        state.LocationChanged += (_, _) => RefreshStatus();
+        state.PreferencesChanged += (_, _) => RefreshStatus();
         Tick();
         _clock.Start();
 
         SelectedNav = NavItems[0];
     }
 
-    public GeoLocation Location { get; }
+    /// <summary>First Run Setup বা Settings-এ নির্বাচিত অবস্থান।</summary>
+    public GeoLocation Location => _state.Location;
+
+    private void RefreshStatus()
+    {
+        _statusDate = default;
+        Tick();
+    }
 
     public IReadOnlyList<NavItem> NavItems { get; } =
     [
@@ -58,16 +68,18 @@ public sealed partial class ShellViewModel : ObservableObject
     [ObservableProperty] private string _tithiText = string.Empty;
     [ObservableProperty] private string _methodText = string.Empty;
 
-    public string LocationText => LocalizationService.Instance.IsBengali ? Location.NameBn : Location.NameEn;
+    public string LocationText => _state.Place.Name(LocalizationService.Instance.IsBengali);
 
-    /// <summary>Status Bar-এর ভাষা নির্বাচন: 0 = বাংলা, 1 = English।</summary>
+    /// <summary>Status Bar-এর ভাষা নির্বাচন: 0 = বাংলা, 1 = English। পরিবর্তন সংরক্ষিত হয়।</summary>
     public int LanguageIndex
     {
         get => LocalizationService.Instance.IsBengali ? 0 : 1;
         set
         {
             if (value == LanguageIndex) return;
-            LocalizationService.Instance.SetLanguage(value == 1 ? "en" : "bn");
+            var lang = value == 1 ? UserPreferences.LanguageEnglish : UserPreferences.LanguageBengali;
+            LocalizationService.Instance.SetLanguage(lang);
+            _state.Persist(p => p with { Language = lang });
             OnPropertyChanged();
         }
     }
@@ -84,7 +96,7 @@ public sealed partial class ShellViewModel : ObservableObject
             page = value.Key switch
             {
                 // সেটিংস পাতা Phase 11-এ; ততদিন থিম/লেখার আকার/ভাষার কার্যকর পূর্বরূপ
-                "settings" => new GalleryViewModel(_theme),
+                "settings" => new GalleryViewModel(_theme, _state),
                 _ => new InDevelopmentViewModel(value),
             };
             _pages[value.Key] = page;
@@ -94,11 +106,10 @@ public sealed partial class ShellViewModel : ObservableObject
 
     private void Tick()
     {
-        var now = DateTime.Now;
+        // নির্বাচিত অবস্থানের স্থানীয় সময় (কম্পিউটারের Time Zone ভিন্ন হলেও পঞ্জিকা অবস্থান অনুযায়ী)
+        var now = TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, Location.TimeZone).DateTime;
         var bn = LocalizationService.Instance.IsBengali;
-        var time = now.ToString("hh:mm:ss tt", CultureInfo.InvariantCulture);
-        if (bn) time = BengaliNumerals.ToBengali(time.Replace("AM", "পূর্বাহ্ণ").Replace("PM", "অপরাহ্ণ"));
-        ClockText = time;
+        ClockText = DisplayFormat.Time(now, _state.Preferences.TimeFormat, bn, seconds: true);
 
         var today = DateOnly.FromDateTime(now);
         if (today == _statusDate) return;
@@ -109,14 +120,8 @@ public sealed partial class ShellViewModel : ObservableObject
     private void UpdateStatus(DateOnly today, bool bn)
     {
         var p = _panchang.GetDailyPanchang(today, Location);
-        var vara = PanchangNames.Vara(today.DayOfWeek, bn);
-        TodayText = bn
-            ? $"{vara}, {BengaliNumerals.ToBengali(today.Day)} {PanchangNames.GregorianMonth(today.Month)} {BengaliNumerals.ToBengali(today.Year)}"
-            : $"{vara}, {today.Day} {PanchangNames.GregorianMonth(today.Month, false)} {today.Year}";
-        var b = p.BengaliDate;
-        BengaliDateText = bn
-            ? $"{BengaliNumerals.ToBengali(b.Day)} {PanchangNames.BengaliMonth(b.Month)} {BengaliNumerals.ToBengali(b.Year)}"
-            : $"{b.Day} {PanchangNames.BengaliMonth(b.Month, false)} {b.Year}";
+        TodayText = DisplayFormat.GregorianDate(today, bn);
+        BengaliDateText = DisplayFormat.BengaliDate(p.BengaliDate, bn);
         TithiText = PanchangNames.TithiWithPaksha(p.UdayaTithi.Index, bn);
         MethodText = bn ? "দৃকসিদ্ধান্ত (লাহিড়ী)" : "Drik (Lahiri)";
         OnPropertyChanged(nameof(LocationText));

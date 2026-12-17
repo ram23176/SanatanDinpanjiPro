@@ -15,18 +15,29 @@ public sealed partial class InDevelopmentViewModel(NavItem item) : ObservableObj
 public sealed record ThemeOption(AppTheme Theme, string NameKey, Brush Sidebar, Brush Body);
 
 /// <summary>
-/// থিম ও UI উপাদান পর্যবেক্ষণ: থিম ও লেখার আকার তাৎক্ষণিক বদলায় (ভাষা: নিচের Status Bar)।
-/// (স্থায়ীভাবে সংরক্ষণ Phase 8/11-এ Settings Database যুক্ত হলে।)
+/// থিম ও UI উপাদান পর্যবেক্ষণ: থিম ও লেখার আকার তাৎক্ষণিক বদলায় এবং Database-এ সংরক্ষিত হয়
+/// (পূর্ণ Settings পাতা Phase 11-এ)।
 /// </summary>
 public sealed partial class GalleryViewModel : ObservableObject
 {
     private readonly ThemeService _theme;
+    private readonly AppState _state;
+    private readonly System.Windows.Threading.DispatcherTimer _fontSave;
 
-    public GalleryViewModel(ThemeService theme)
+    public GalleryViewModel(ThemeService theme, AppState state)
     {
         _theme = theme;
+        _state = state;
         _fontScale = theme.FontScale;
         _selectedTheme = ThemeOptions.First(o => o.Theme == theme.CurrentTheme);
+        // স্লাইডার টানার সময় প্রতিটি ধাপে নয় — থামার ০.৫ সেকেন্ড পরে একবার সংরক্ষণ
+        _fontSave = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+        _fontSave.Tick += (_, _) =>
+        {
+            _fontSave.Stop();
+            var scale = Math.Round(FontScale, 2);
+            _state.Persist(p => p with { FontScale = scale });
+        };
     }
 
     public IReadOnlyList<ThemeOption> ThemeOptions { get; } =
@@ -46,8 +57,18 @@ public sealed partial class GalleryViewModel : ObservableObject
     [ObservableProperty] private bool _sampleToggle = true;
     [ObservableProperty] private string _sampleText = string.Empty;
 
-    partial void OnSelectedThemeChanged(ThemeOption value) => _theme.ApplyTheme(value.Theme);
-    partial void OnFontScaleChanged(double value) => _theme.ApplyFontScale(value);
+    partial void OnSelectedThemeChanged(ThemeOption value)
+    {
+        _theme.ApplyTheme(value.Theme);
+        _state.Persist(p => p with { Theme = value.Theme.ToString() });
+    }
+
+    partial void OnFontScaleChanged(double value)
+    {
+        _theme.ApplyFontScale(value);
+        _fontSave.Stop();
+        _fontSave.Start();
+    }
 
     [RelayCommand]
     private void ResetTheme() => SelectedTheme = ThemeOptions[0];
@@ -56,8 +77,12 @@ public sealed partial class GalleryViewModel : ObservableObject
     private void ResetFontScale() => FontScale = 1.0;
 
     [RelayCommand]
-    private void ToggleLanguage() =>
-        LocalizationService.Instance.SetLanguage(LocalizationService.Instance.IsBengali ? "en" : "bn");
+    private void ToggleLanguage()
+    {
+        var lang = LocalizationService.Instance.IsBengali ? "en" : "bn";
+        LocalizationService.Instance.SetLanguage(lang);
+        _state.Persist(p => p with { Language = lang });
+    }
 
     private static SolidColorBrush Swatch(string hex)
     {

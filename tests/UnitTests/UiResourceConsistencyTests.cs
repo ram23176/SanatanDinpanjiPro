@@ -34,7 +34,7 @@ public partial class UiResourceConsistencyTests
     private static partial Regex TrMarkup();
 
     // ViewModel-এ Localization Key হিসেবে ব্যবহৃত স্ট্রিং লিটারেল, যেমন "Nav.Dashboard", "Theme.Golden"
-    [GeneratedRegex("\"((?:Nav|Theme|Page|Status|Gallery|Window|Common|Brand|App)\\.[A-Za-z0-9_.]+)\"")]
+    [GeneratedRegex("\"((?:Nav|Theme|Page|Status|Gallery|Window|Common|Brand|App|Setup|Splash|Startup)\\.[A-Za-z0-9_.]+)\"")]
     private static partial Regex KeyLiteral();
 
     [GeneratedRegex("x:Key=\"([^\"]+)\"")]
@@ -66,6 +66,22 @@ public partial class UiResourceConsistencyTests
         Assert.NotEmpty(used);
         var missing = used.Where(u => !bn.ContainsKey(u.key)).Select(u => $"{Path.GetFileName(u.f)}: {u.key}").Distinct().ToList();
         Assert.True(missing.Count == 0, "অনুপস্থিত Localization Key:\n" + string.Join("\n", missing));
+    }
+
+    [Fact]
+    public void DynamicallyBuiltKeys_Exist()
+    {
+        // SplashViewModel: L[$"Splash.Stage.{stage}"], FirstRunViewModel: L[$"Setup.Step{Step}.Title"]
+        var bn = LoadStrings("bn");
+        var pipeline = File.ReadAllText(Path.Combine(AppDir, "Bootstrapping", "StartupPipeline.cs"));
+        var enumBody = Regex.Match(pipeline, @"enum StartupStage\s*\{([^}]*)\}").Groups[1].Value;
+        var stages = Regex.Matches(enumBody, @"[A-Za-z]+").Select(m => m.Value).ToList();
+        Assert.NotEmpty(stages);
+
+        var expected = stages.Select(s => $"Splash.Stage.{s}")
+                             .Concat(Enumerable.Range(1, 3).Select(n => $"Setup.Step{n}.Title"));
+        var missing = expected.Where(k => !bn.ContainsKey(k)).ToList();
+        Assert.True(missing.Count == 0, "অনুপস্থিত: " + string.Join(", ", missing));
     }
 
     [Fact]

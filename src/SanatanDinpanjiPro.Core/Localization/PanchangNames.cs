@@ -146,4 +146,17 @@ public static class BengaliNumerals
         }
         return sb.ToString();
     }
+
+    /// <summary>
+    /// ব্যবহারকারীর লেখা দশমিক সংখ্যা পড়ে — বাংলা বা ইংরেজি অঙ্ক, দশমিক চিহ্ন '.' অথবা ','।
+    /// হাজারের বিভাজক গ্রহণ করে না (অক্ষাংশ/দ্রাঘিমা/উচ্চতার জন্য অপ্রয়োজনীয় ও বিভ্রান্তিকর)। NaN/∞ বাতিল।
+    /// </summary>
+    public static bool TryParseDecimal(string? text, out double value)
+    {
+        value = 0;
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        var s = ToAscii(text.Trim()).Replace(',', '.');
+        return double.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out value)
+               && double.IsFinite(value);
+    }
 }

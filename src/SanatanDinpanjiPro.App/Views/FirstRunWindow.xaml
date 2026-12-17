@@ -1,0 +1,589 @@
+<Window x:Class="SanatanDinpanjiPro.App.Views.FirstRunWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="clr-namespace:SanatanDinpanjiPro.App.Controls"
+        xmlns:loc="clr-namespace:SanatanDinpanjiPro.App.Services"
+        xmlns:vm="clr-namespace:SanatanDinpanjiPro.App.ViewModels"
+        mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:FirstRunViewModel}"
+        Style="{StaticResource Window.Base}"
+        Title="{loc:Tr Setup.WindowTitle}" Icon="pack://application:,,,/Assets/Logos/app.ico"
+        Width="1240" Height="830" MinWidth="1020" MinHeight="660"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="36" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style x:Key="Setup.Option" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize.Subtitle}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Setup.Sub" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize.Body}" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Secondary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Setup.Soon" TargetType="TextBlock" BasedOn="{StaticResource Setup.Sub}">
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Saffron}" />
+            <Setter Property="FontStyle" Value="Italic" />
+        </Style>
+        <Style x:Key="Setup.Label" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize.Body}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Secondary}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,10,0" />
+        </Style>
+        <Style x:Key="Setup.Error" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Holiday}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Visibility" Value="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource NullToCollapsed}}" />
+        </Style>
+        <!-- বড় তালিকা (ভারতে ৬৫০০+ জনপদ) দ্রুত দেখানোর জন্য Virtualizing ComboBox -->
+        <Style x:Key="Setup.BigCombo" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="IsTextSearchEnabled" Value="True" />
+            <Setter Property="TextSearch.TextPath" Value="Text" />
+            <Setter Property="DisplayMemberPath" Value="Text" />
+            <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
+            <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
+            <Setter Property="MaxDropDownHeight" Value="360" />
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel />
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Setup.PreviewValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="{DynamicResource FontSize.Title}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Accent}" />
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="RootBorder" BorderBrush="{DynamicResource Brush.Gold}" BorderThickness="1" Background="{DynamicResource Brush.Window.Background}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- ===== Title bar ===== -->
+            <Border Background="{DynamicResource Brush.TitleBar.Background}" BorderBrush="{DynamicResource Brush.Divider}" BorderThickness="0,0,0,1">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Style="{StaticResource Button.TitleBar}" ui:Ui.Icon="{StaticResource Icon.Win.Minimize}" Click="Minimize_Click"
+                                ToolTip="{loc:Tr Window.Minimize}" AutomationProperties.Name="{loc:Tr Window.Minimize}" />
+                        <Button x:Name="MaxButton" Style="{StaticResource Button.TitleBar}" ui:Ui.Icon="{StaticResource Icon.Win.Maximize}" Click="Maximize_Click"
+                                ToolTip="{loc:Tr Window.Maximize}" AutomationProperties.Name="{loc:Tr Window.Maximize}" />
+                        <Button Style="{StaticResource Button.TitleBarClose}" ui:Ui.Icon="{StaticResource Icon.Win.Close}" Command="{Binding CancelCommand}"
+                                ToolTip="{loc:Tr Window.Close}" AutomationProperties.Name="{loc:Tr Window.Close}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                        <Image Source="pack://application:,,,/Assets/Logos/app-logo-32.png" Width="22" Height="22" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <TextBlock Text="{loc:Tr Setup.WindowTitle}" Margin="8,0,0,0" FontWeight="Bold" FontSize="{DynamicResource FontSize.Subtitle}"
+                                   Foreground="{DynamicResource Brush.TitleBar.Foreground}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="330" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- ===== বাঁদিকের অলংকৃত প্যানেল (ব্র্যান্ড রঙ, থিম-নিরপেক্ষ) ===== -->
+                <Border BorderBrush="#D4AF37" BorderThickness="0,0,3,0" ClipToBounds="True">
+                    <Border.Background>
+                        <RadialGradientBrush Center="0.5,0.3" GradientOrigin="0.5,0.25" RadiusX="0.95" RadiusY="0.8">
+                            <GradientStop Offset="0" Color="#FFFAE6" />
+                            <GradientStop Offset="0.55" Color="#FCE0A2" />
+                            <GradientStop Offset="1" Color="#EFA858" />
+                        </RadialGradientBrush>
+                    </Border.Background>
+                    <Grid>
+                        <Image Source="pack://application:,,,/Assets/Backgrounds/temple-large.png" VerticalAlignment="Bottom" Stretch="UniformToFill"
+                               Margin="0,0,0,90" Opacity="0.95" RenderOptions.BitmapScalingMode="HighQuality">
+                            <Image.OpacityMask>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Offset="0" Color="Transparent" />
+                                    <GradientStop Offset="0.35" Color="Black" />
+                                </LinearGradientBrush>
+                            </Image.OpacityMask>
+                        </Image>
+                        <Image Source="pack://application:,,,/Assets/Backgrounds/kalash.png" Height="170" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                               Margin="0,0,0,6" RenderOptions.BitmapScalingMode="HighQuality" OpacityMask="{StaticResource Mask.Feather}" />
+                        <StackPanel VerticalAlignment="Top" HorizontalAlignment="Center" Margin="16,22,16,0">
+                            <Image Source="pack://application:,,,/Assets/Icons/om-emblem.png" Height="120" RenderOptions.BitmapScalingMode="HighQuality">
+                                <Image.OpacityMask>
+                                    <RadialGradientBrush RadiusX="0.5" RadiusY="0.5">
+                                        <GradientStop Offset="0.8" Color="Black" />
+                                        <GradientStop Offset="1" Color="Transparent" />
+                                    </RadialGradientBrush>
+                                </Image.OpacityMask>
+                            </Image>
+                            <Viewbox StretchDirection="DownOnly" MaxWidth="296">
+                                <TextBlock Text="{loc:Tr App.Name}" FontSize="44" FontWeight="Black" Foreground="#8A0A10">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect Color="#FFF6D0" BlurRadius="8" ShadowDepth="0" Opacity="1" />
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                            </Viewbox>
+                            <Border HorizontalAlignment="Center" Margin="0,4,0,0" CornerRadius="20" Padding="20,0,20,2" BorderThickness="2.5" BorderBrush="#E8C04F">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Offset="0" Color="#8E0B0B" />
+                                        <GradientStop Offset="1" Color="#4A0000" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <TextBlock Text="Pro" FontFamily="Georgia" FontWeight="Bold" FontSize="32" Foreground="#FFD700" />
+                            </Border>
+                            <TextBlock Text="{loc:Tr App.Tagline}" Margin="0,10,0,0" FontSize="19" FontWeight="SemiBold" Foreground="#6A0000"
+                                       TextWrapping="Wrap" TextAlignment="Center" MaxWidth="280" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- ===== ডানদিক: শিরোনাম, ধাপ, নিচের বোতাম ===== -->
+                <DockPanel Grid.Column="1">
+                    <!-- শিরোনাম: গিয়ার-পদক + মেরুন ফিতে -->
+                    <Grid DockPanel.Dock="Top" Margin="18,14,18,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="1" Margin="-30,0,0,0" VerticalAlignment="Center">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border HorizontalAlignment="Left" CornerRadius="0,30,30,0" Padding="46,6,30,8" BorderThickness="0,2,2,2"
+                                    BorderBrush="{DynamicResource Brush.Gold}" Background="{DynamicResource Brush.Button.Primary.Background}">
+                                <TextBlock Text="{loc:Tr Setup.Title}" FontSize="{DynamicResource FontSize.Headline}" FontWeight="Bold"
+                                           Foreground="{DynamicResource Brush.Button.Primary.Foreground}" />
+                            </Border>
+                            <TextBlock Grid.Row="1" Text="{loc:Tr Setup.Subtitle}" Margin="46,6,0,0" FontSize="{DynamicResource FontSize.Subtitle}"
+                                       Foreground="{DynamicResource Brush.Text.Primary}" TextWrapping="Wrap" />
+                        </Grid>
+                        <Grid Width="92" Height="92" VerticalAlignment="Top">
+                            <Ellipse StrokeThickness="4" Stroke="{DynamicResource Brush.Gold}">
+                                <Ellipse.Fill>
+                                    <RadialGradientBrush>
+                                        <GradientStop Offset="0" Color="#B3161B" />
+                                        <GradientStop Offset="1" Color="#5A0000" />
+                                    </RadialGradientBrush>
+                                </Ellipse.Fill>
+                                <Ellipse.Effect>
+                                    <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.4" />
+                                </Ellipse.Effect>
+                            </Ellipse>
+                            <Path Data="{StaticResource Icon.Settings}" Fill="{StaticResource Brush.Icon.Gold}" Stretch="Uniform" Width="52" Height="52" />
+                        </Grid>
+                    </Grid>
+
+                    <!-- নিচের পট্টি: ধাপ ও বোতাম -->
+                    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Brush.Divider}" BorderThickness="0,1,0,0"
+                            Background="{DynamicResource Brush.StatusBar.Background}" Padding="20,10">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button Style="{StaticResource Button.Secondary}" Content="{loc:Tr Setup.Cancel}" Command="{Binding CancelCommand}" MinWidth="150" Margin="0,0,10,0" />
+                                <Button Style="{StaticResource Button.Secondary}" Content="{loc:Tr Setup.Back}" Command="{Binding BackCommand}" MinWidth="130" Margin="0,0,10,0"
+                                        ui:Ui.Icon="{StaticResource Icon.ChevronLeft}"
+                                        Visibility="{Binding CanGoBack, Converter={StaticResource BoolToVisibility}}" />
+                                <Button Style="{StaticResource Button.Primary}" Content="{loc:Tr Setup.Next}" Command="{Binding NextCommand}" MinWidth="170" IsDefault="True"
+                                        Visibility="{Binding IsLastStep, Converter={StaticResource InverseBoolToVisibility}}" />
+                                <Button Style="{StaticResource Button.Primary}" Content="{loc:Tr Setup.Finish}" Command="{Binding FinishCommand}" MinWidth="170"
+                                        ui:Ui.Icon="{StaticResource Icon.Check}"
+                                        Visibility="{Binding IsLastStep, Converter={StaticResource BoolToVisibility}}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding StepText}" FontWeight="Bold" FontSize="{DynamicResource FontSize.Subtitle}" Foreground="{DynamicResource Brush.Text.Accent}"
+                                           VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                                <ItemsControl Margin="16,0,0,0" VerticalAlignment="Center" ItemsSource="{Binding StepDots}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Ellipse Width="14" Height="14" Margin="0,0,8,0">
+                                                <Ellipse.Style>
+                                                    <Style TargetType="Ellipse">
+                                                        <Setter Property="Fill" Value="{DynamicResource Brush.Divider}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding}" Value="True">
+                                                                <Setter Property="Fill" Value="{DynamicResource Brush.Saffron}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Ellipse.Style>
+                                            </Ellipse>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="{Binding ErrorText}" Style="{StaticResource Setup.Error}" Margin="16,0,0,0" MaxWidth="380" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- ===== ধাপগুলো ===== -->
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="12,4,12,8">
+                        <Grid>
+                            <!-- ধাপ ১: প্রাথমিক সেটআপ -->
+                            <Grid Visibility="{Binding Step, Converter={StaticResource EqualsToVisibility}, ConverterParameter=1}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <HeaderedContentControl Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Language.Title}" ui:Ui.Icon="{StaticResource Icon.Translate}">
+                                    <StackPanel>
+                                        <RadioButton GroupName="lang" IsChecked="{Binding IsBengali}" Margin="0,4,0,8">
+                                            <TextBlock Text="বাংলা (Bengali)" Style="{StaticResource Setup.Option}" />
+                                        </RadioButton>
+                                        <RadioButton GroupName="lang" IsChecked="{Binding IsEnglish}">
+                                            <TextBlock Text="English (ইংরেজি)" Style="{StaticResource Setup.Option}" />
+                                        </RadioButton>
+                                    </StackPanel>
+                                </HeaderedContentControl>
+
+                                <HeaderedContentControl Grid.Column="1" Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Panjika.Title}" ui:Ui.Icon="{StaticResource Icon.Calendar}">
+                                    <StackPanel>
+                                        <RadioButton GroupName="method" IsEnabled="False" Margin="0,2,0,8" AutomationProperties.Name="{loc:Tr Setup.Panjika.Traditional}" AutomationProperties.HelpText="{loc:Tr Setup.Panjika.Traditional.Note}">
+                                            <StackPanel>
+                                                <TextBlock Text="{loc:Tr Setup.Panjika.Traditional}" Style="{StaticResource Setup.Option}" />
+                                                <TextBlock Text="{loc:Tr Setup.Panjika.Traditional.Note}" Style="{StaticResource Setup.Soon}" />
+                                            </StackPanel>
+                                        </RadioButton>
+                                        <RadioButton GroupName="method" IsChecked="True" AutomationProperties.Name="{loc:Tr Setup.Panjika.Drik}" AutomationProperties.HelpText="{loc:Tr Setup.Panjika.Drik.Note}">
+                                            <StackPanel>
+                                                <TextBlock Text="{loc:Tr Setup.Panjika.Drik}" Style="{StaticResource Setup.Option}" />
+                                                <TextBlock Text="{loc:Tr Setup.Panjika.Drik.Note}" Style="{StaticResource Setup.Sub}" />
+                                            </StackPanel>
+                                        </RadioButton>
+                                    </StackPanel>
+                                </HeaderedContentControl>
+
+                                <HeaderedContentControl Grid.Row="1" Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Location.Title}" ui:Ui.Icon="{StaticResource Icon.Location}">
+                                    <StackPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <ComboBox Style="{StaticResource Setup.BigCombo}" ItemsSource="{Binding Countries}" SelectedItem="{Binding SelectedCountry}"
+                                                          Margin="0,0,0,8" AutomationProperties.Name="{loc:Tr Setup.Country}" />
+                                                <ComboBox Style="{StaticResource Setup.BigCombo}" ItemsSource="{Binding QuickPlaces}" SelectedItem="{Binding SelectedQuickPlace}"
+                                                          AutomationProperties.Name="{loc:Tr Setup.City}" />
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Style="{StaticResource Button.Round.Surface}" ui:Ui.Icon="{StaticResource Icon.Crosshair}" Margin="10,0,0,0"
+                                                    VerticalAlignment="Center" Command="{Binding LocateCommand}"
+                                                    ToolTip="{loc:Tr Setup.Locate}" AutomationProperties.Name="{loc:Tr Setup.Locate}" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding LocateMessage}" Style="{StaticResource Setup.Sub}" Margin="0,6,0,0"
+                                                   Visibility="{Binding LocateMessage, Converter={StaticResource NullToCollapsed}}" />
+                                        <Button Style="{StaticResource Button.Link}" Content="{loc:Tr Setup.Locate.OpenSettings}" Command="{Binding OpenLocationSettingsCommand}"
+                                                HorizontalAlignment="Left" Visibility="{Binding ShowLocationSettingsLink, Converter={StaticResource BoolToVisibility}}" />
+                                        <TextBlock Text="{loc:Tr Setup.Location.Manual.Active}" Style="{StaticResource Setup.Soon}" Margin="0,6,0,0"
+                                                   Visibility="{Binding IsManual, Converter={StaticResource BoolToVisibility}}" />
+                                        <TextBlock Text="{loc:Tr Setup.Location.More}" Style="{StaticResource Setup.Sub}" Margin="0,6,0,0" />
+                                    </StackPanel>
+                                </HeaderedContentControl>
+
+                                <HeaderedContentControl Grid.Row="1" Grid.Column="1" Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Time.Title}" ui:Ui.Icon="{StaticResource Icon.Clock}">
+                                    <StackPanel Margin="0,4,0,0">
+                                        <RadioButton GroupName="time" IsChecked="{Binding Is24Hour, Converter={StaticResource EqualsToBool}, ConverterParameter=False}" Margin="0,0,0,10">
+                                            <TextBlock Text="{loc:Tr Setup.Time.H12}" Style="{StaticResource Setup.Option}" />
+                                        </RadioButton>
+                                        <RadioButton GroupName="time" IsChecked="{Binding Is24Hour, Converter={StaticResource EqualsToBool}, ConverterParameter=True}">
+                                            <TextBlock Text="{loc:Tr Setup.Time.H24}" Style="{StaticResource Setup.Option}" />
+                                        </RadioButton>
+                                    </StackPanel>
+                                </HeaderedContentControl>
+
+                                <HeaderedContentControl Grid.Row="2" Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Startup.Title}" ui:Ui.Icon="{StaticResource Icon.Power}">
+                                    <StackPanel>
+                                        <CheckBox IsChecked="{Binding StartWithWindows}" Margin="0,2,0,8" AutomationProperties.Name="{loc:Tr Setup.Startup.Windows}">
+                                            <StackPanel>
+                                                <TextBlock Text="{loc:Tr Setup.Startup.Windows}" Style="{StaticResource Setup.Option}" />
+                                                <TextBlock Text="(Start with Windows)" Style="{StaticResource Setup.Sub}" />
+                                            </StackPanel>
+                                        </CheckBox>
+                                        <CheckBox IsChecked="{Binding KeepRunningInTray}" Margin="0,0,0,8" AutomationProperties.Name="{loc:Tr Setup.Startup.Tray}" AutomationProperties.HelpText="{loc:Tr Setup.Startup.Tray.Note}">
+                                            <StackPanel>
+                                                <TextBlock Text="{loc:Tr Setup.Startup.Tray}" Style="{StaticResource Setup.Option}" />
+                                                <TextBlock Text="{loc:Tr Setup.Startup.Tray.Note}" Style="{StaticResource Setup.Soon}" />
+                                            </StackPanel>
+                                        </CheckBox>
+                                        <CheckBox IsChecked="{Binding CreateDesktopShortcut}">
+                                            <TextBlock Text="{loc:Tr Setup.Startup.Shortcut}" Style="{StaticResource Setup.Option}" />
+                                        </CheckBox>
+                                    </StackPanel>
+                                </HeaderedContentControl>
+
+                                <HeaderedContentControl Grid.Row="2" Grid.Column="1" Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Theme.Title}" ui:Ui.Icon="{StaticResource Icon.Palette}">
+                                    <ListBox ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme}" BorderThickness="0" Background="Transparent"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{loc:Tr Setup.Theme.Title}">
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Rows="1" />
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="2">
+                                                    <Grid Height="78" MaxWidth="150">
+                                                        <Border CornerRadius="8" BorderBrush="{DynamicResource Brush.Gold}" BorderThickness="1.5" Background="{Binding Body}" ClipToBounds="True">
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="28" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <Border Background="{Binding Sidebar}" CornerRadius="7,0,0,7">
+                                                                    <StackPanel Margin="5,14,5,0">
+                                                                        <Border Height="3" Background="{Binding Accent}" Margin="0,0,0,5" CornerRadius="1" />
+                                                                        <Border Height="3" Background="{Binding Header}" Margin="0,0,0,5" CornerRadius="1" />
+                                                                        <Border Height="3" Background="{Binding Header}" Margin="0,0,0,5" CornerRadius="1" />
+                                                                        <Border Height="3" Background="{Binding Header}" CornerRadius="1" />
+                                                                    </StackPanel>
+                                                                </Border>
+                                                                <Grid Grid.Column="1">
+                                                                    <Border Height="18" VerticalAlignment="Top" Background="{Binding Header}" CornerRadius="0,7,0,0" />
+                                                                    <Path Data="{StaticResource Icon.Calendar}" Fill="{Binding Accent}" Stretch="Uniform" Width="28" Height="28" Margin="0,16,0,0" />
+                                                                </Grid>
+                                                            </Grid>
+                                                        </Border>
+                                                        <Border Width="22" Height="22" CornerRadius="11" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-6,-6,0"
+                                                                Background="#2F6FD6" BorderBrush="White" BorderThickness="2"
+                                                                Visibility="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}, Converter={StaticResource BoolToVisibility}}">
+                                                            <Path Data="{StaticResource Icon.Check}" Fill="White" Stretch="Uniform" Margin="3" />
+                                                        </Border>
+                                                    </Grid>
+                                                    <TextBlock HorizontalAlignment="Center" Margin="0,6,0,0" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text.Accent}">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding Converter="{StaticResource LocKey}">
+                                                                <Binding Path="NameKey" />
+                                                                <Binding Path="Language" Source="{x:Static loc:LocalizationService.Instance}" />
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                    <TextBlock HorizontalAlignment="Center" Style="{StaticResource Setup.Sub}" TextAlignment="Center">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding Converter="{StaticResource LocKey}">
+                                                                <Binding Path="NoteKey" />
+                                                                <Binding Path="Language" Source="{x:Static loc:LocalizationService.Instance}" />
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </HeaderedContentControl>
+                            </Grid>
+
+                            <!-- ধাপ ২: অবস্থানের বিস্তারিত -->
+                            <Grid Visibility="{Binding Step, Converter={StaticResource EqualsToVisibility}, ConverterParameter=2}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.25*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <HeaderedContentControl Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Step2.Title}" ui:Ui.Icon="{StaticResource Icon.Location}" VerticalAlignment="Top">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=200}" ui:Ui.Placeholder="{loc:Tr Setup.Search.Placeholder}"
+                                                     AutomationProperties.Name="{loc:Tr Setup.Search.Placeholder}" />
+                                            <Button Grid.Column="1" Style="{StaticResource Button.Round.Surface}" ui:Ui.Icon="{StaticResource Icon.Crosshair}" Margin="10,0,0,0"
+                                                    Command="{Binding LocateCommand}" ToolTip="{loc:Tr Setup.Locate}" AutomationProperties.Name="{loc:Tr Setup.Locate}" />
+                                        </Grid>
+                                        <ListBox ItemsSource="{Binding SearchResults}" SelectedItem="{Binding SelectedSearchResult}" DisplayMemberPath="Text"
+                                                 MaxHeight="150" Margin="0,0,0,8" AutomationProperties.Name="{loc:Tr Setup.Search.Results}"
+                                                 Visibility="{Binding SearchResults.Count, Converter={StaticResource NotEqualsToVisibility}, ConverterParameter=0}" />
+                                        <TextBlock Text="{Binding LocateMessage}" Style="{StaticResource Setup.Sub}" Margin="0,0,0,6"
+                                                   Visibility="{Binding LocateMessage, Converter={StaticResource NullToCollapsed}}" />
+                                        <Button Style="{StaticResource Button.Link}" Content="{loc:Tr Setup.Locate.OpenSettings}" Command="{Binding OpenLocationSettingsCommand}"
+                                                HorizontalAlignment="Left" Visibility="{Binding ShowLocationSettingsLink, Converter={StaticResource BoolToVisibility}}" />
+
+                                        <Grid Margin="0,4,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" MinWidth="120" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{loc:Tr Setup.Country}" Style="{StaticResource Setup.Label}" />
+                                            <ComboBox Grid.Column="1" Style="{StaticResource Setup.BigCombo}" ItemsSource="{Binding Countries}" SelectedItem="{Binding SelectedCountry}"
+                                                      Margin="0,0,0,8" AutomationProperties.Name="{loc:Tr Setup.Country}" />
+                                            <TextBlock Grid.Row="1" Text="{loc:Tr Setup.State}" Style="{StaticResource Setup.Label}" />
+                                            <ComboBox Grid.Row="1" Grid.Column="1" Style="{StaticResource Setup.BigCombo}" ItemsSource="{Binding States}" SelectedItem="{Binding SelectedState}"
+                                                      IsEnabled="{Binding HasStates}" Margin="0,0,0,8" AutomationProperties.Name="{loc:Tr Setup.State}" />
+                                            <TextBlock Grid.Row="2" Text="{loc:Tr Setup.District}" Style="{StaticResource Setup.Label}" />
+                                            <ComboBox Grid.Row="2" Grid.Column="1" Style="{StaticResource Setup.BigCombo}" ItemsSource="{Binding Districts}" SelectedItem="{Binding SelectedDistrict}"
+                                                      IsEnabled="{Binding HasDistricts}" Margin="0,0,0,8" AutomationProperties.Name="{loc:Tr Setup.District}" />
+                                            <TextBlock Grid.Row="3" Text="{loc:Tr Setup.City}" Style="{StaticResource Setup.Label}" />
+                                            <ComboBox Grid.Row="3" Grid.Column="1" Style="{StaticResource Setup.BigCombo}" ItemsSource="{Binding Places}" SelectedItem="{Binding SelectedPlace}"
+                                                      IsEnabled="{Binding IsManual, Converter={StaticResource EqualsToBool}, ConverterParameter=False}" AutomationProperties.Name="{loc:Tr Setup.City}" />
+                                        </Grid>
+
+                                        <CheckBox Style="{StaticResource Toggle.Switch}" IsChecked="{Binding IsManual}" Margin="0,12,0,6">
+                                            <TextBlock Text="{loc:Tr Setup.Manual.Toggle}" Style="{StaticResource Setup.Option}" />
+                                        </CheckBox>
+                                        <Grid Visibility="{Binding IsManual, Converter={StaticResource BoolToVisibility}}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" MinWidth="120" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{loc:Tr Setup.Manual.Name}" Style="{StaticResource Setup.Label}" />
+                                            <TextBox Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding ManualName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" MaxLength="100"
+                                                     AutomationProperties.Name="{loc:Tr Setup.Manual.Name}" />
+                                            <TextBlock Grid.Row="1" Text="{loc:Tr Setup.Manual.Latitude}" Style="{StaticResource Setup.Label}" />
+                                            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding LatitudeText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" ui:Ui.Placeholder="22.5726"
+                                                     AutomationProperties.Name="{loc:Tr Setup.Manual.Latitude}" />
+                                            <TextBlock Grid.Row="1" Grid.Column="2" Text="{loc:Tr Setup.Manual.Longitude}" Style="{StaticResource Setup.Label}" Margin="12,0,10,8" />
+                                            <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding LongitudeText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" ui:Ui.Placeholder="88.3639"
+                                                     AutomationProperties.Name="{loc:Tr Setup.Manual.Longitude}" />
+                                            <TextBlock Grid.Row="2" Text="{loc:Tr Setup.Manual.Elevation}" Style="{StaticResource Setup.Label}" />
+                                            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding ElevationText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" ui:Ui.Placeholder="0"
+                                                     AutomationProperties.Name="{loc:Tr Setup.Manual.Elevation}" />
+                                            <TextBlock Grid.Row="3" Text="{loc:Tr Setup.Manual.TimeZone}" Style="{StaticResource Setup.Label}" />
+                                            <ComboBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Style="{StaticResource Setup.BigCombo}" ItemsSource="{Binding TimeZones}"
+                                                      SelectedItem="{Binding SelectedTimeZone}" Margin="0,0,0,8" AutomationProperties.Name="{loc:Tr Setup.Manual.TimeZone}" />
+                                            <TextBlock Grid.Row="4" Grid.ColumnSpan="4" Text="{loc:Tr Setup.Manual.Hint}" Style="{StaticResource Setup.Sub}" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding LocationError}" Style="{StaticResource Setup.Error}" Margin="0,8,0,0" />
+                                    </StackPanel>
+                                </HeaderedContentControl>
+
+                                <StackPanel Grid.Column="1">
+                                    <HeaderedContentControl Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Preview.Title}" ui:Ui.Icon="{StaticResource Icon.Sun}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding PreviewTitle}" FontWeight="Bold" FontSize="{DynamicResource FontSize.Subtitle}" Foreground="{DynamicResource Brush.Text.Primary}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding PreviewCoordinates}" Style="{StaticResource Setup.Sub}" Margin="0,2,0,10" />
+                                            <UniformGrid Columns="2">
+                                                <StackPanel Margin="0,0,8,10">
+                                                    <TextBlock Text="{loc:Tr Setup.Preview.Sunrise}" Style="{StaticResource Setup.Sub}" />
+                                                    <TextBlock Text="{Binding PreviewSunrise}" Style="{StaticResource Setup.PreviewValue}" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,0,10">
+                                                    <TextBlock Text="{loc:Tr Setup.Preview.Sunset}" Style="{StaticResource Setup.Sub}" />
+                                                    <TextBlock Text="{Binding PreviewSunset}" Style="{StaticResource Setup.PreviewValue}" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,8,0">
+                                                    <TextBlock Text="{loc:Tr Setup.Preview.BengaliDate}" Style="{StaticResource Setup.Sub}" />
+                                                    <TextBlock Text="{Binding PreviewBengaliDate}" Style="{StaticResource Setup.PreviewValue}" />
+                                                </StackPanel>
+                                                <StackPanel>
+                                                    <TextBlock Text="{loc:Tr Setup.Preview.Tithi}" Style="{StaticResource Setup.Sub}" />
+                                                    <TextBlock Text="{Binding PreviewTithi}" Style="{StaticResource Setup.PreviewValue}" />
+                                                </StackPanel>
+                                            </UniformGrid>
+                                            <TextBlock Text="{loc:Tr Setup.Preview.Note}" Style="{StaticResource Setup.Sub}" Margin="0,12,0,0" />
+                                        </StackPanel>
+                                    </HeaderedContentControl>
+                                    <TextBlock Text="{Binding SourceInfo}" Style="{StaticResource Setup.Sub}" Margin="12,4,12,0" FontSize="{DynamicResource FontSize.Caption}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- ধাপ ৩: ক্যালেন্ডার, বিজ্ঞপ্তি ও সারাংশ -->
+                            <Grid Visibility="{Binding Step, Converter={StaticResource EqualsToVisibility}, ConverterParameter=3}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <HeaderedContentControl Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Calendar.Title}" ui:Ui.Icon="{StaticResource Icon.Calendar}">
+                                        <StackPanel>
+                                            <RadioButton GroupName="cal" Margin="0,2,0,8" AutomationProperties.Name="{loc:Tr Setup.Calendar.WB}" AutomationProperties.HelpText="{loc:Tr Setup.Calendar.WB.Note}"
+                                                         IsChecked="{Binding DefaultCalendar, Converter={StaticResource EqualsToBool}, ConverterParameter=WestBengalBengali}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{loc:Tr Setup.Calendar.WB}" Style="{StaticResource Setup.Option}" />
+                                                    <TextBlock Text="{loc:Tr Setup.Calendar.WB.Note}" Style="{StaticResource Setup.Sub}" />
+                                                </StackPanel>
+                                            </RadioButton>
+                                            <RadioButton GroupName="cal" Margin="0,0,0,8" AutomationProperties.Name="{loc:Tr Setup.Calendar.BD}" AutomationProperties.HelpText="{loc:Tr Setup.Calendar.BD.Note}"
+                                                         IsChecked="{Binding DefaultCalendar, Converter={StaticResource EqualsToBool}, ConverterParameter=BangladeshRevised}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{loc:Tr Setup.Calendar.BD}" Style="{StaticResource Setup.Option}" />
+                                                    <TextBlock Text="{loc:Tr Setup.Calendar.BD.Note}" Style="{StaticResource Setup.Sub}" />
+                                                </StackPanel>
+                                            </RadioButton>
+                                            <RadioButton GroupName="cal" IsChecked="{Binding DefaultCalendar, Converter={StaticResource EqualsToBool}, ConverterParameter=Gregorian}">
+                                                <TextBlock Text="{loc:Tr Setup.Calendar.Gregorian}" Style="{StaticResource Setup.Option}" />
+                                            </RadioButton>
+                                        </StackPanel>
+                                    </HeaderedContentControl>
+                                    <HeaderedContentControl Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Notify.Title}" ui:Ui.Icon="{StaticResource Icon.Bell}">
+                                        <StackPanel>
+                                            <CheckBox Style="{StaticResource Toggle.Switch}" IsChecked="{Binding AlarmNotificationsEnabled}" Margin="0,2,0,10" AutomationProperties.Name="{loc:Tr Setup.Notify.Alarm}" AutomationProperties.HelpText="{loc:Tr Setup.Soon}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{loc:Tr Setup.Notify.Alarm}" Style="{StaticResource Setup.Option}" />
+                                                    <TextBlock Text="{loc:Tr Setup.Soon}" Style="{StaticResource Setup.Soon}" />
+                                                </StackPanel>
+                                            </CheckBox>
+                                            <CheckBox Style="{StaticResource Toggle.Switch}" IsChecked="{Binding DesktopWidgetEnabled}" AutomationProperties.Name="{loc:Tr Setup.Notify.Widget}" AutomationProperties.HelpText="{loc:Tr Setup.Soon}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{loc:Tr Setup.Notify.Widget}" Style="{StaticResource Setup.Option}" />
+                                                    <TextBlock Text="{loc:Tr Setup.Soon}" Style="{StaticResource Setup.Soon}" />
+                                                </StackPanel>
+                                            </CheckBox>
+                                        </StackPanel>
+                                    </HeaderedContentControl>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <HeaderedContentControl Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Method.Title}" ui:Ui.Icon="{StaticResource Icon.Info}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding MethodInfo}" Style="{StaticResource Setup.Sub}" Foreground="{DynamicResource Brush.Text.Primary}" />
+                                            <TextBlock Text="{Binding SourceInfo}" Style="{StaticResource Setup.Sub}" Margin="0,8,0,0" />
+                                        </StackPanel>
+                                    </HeaderedContentControl>
+                                    <HeaderedContentControl Style="{StaticResource Card.Light}" Header="{loc:Tr Setup.Summary.Title}" ui:Ui.Icon="{StaticResource Icon.Check}">
+                                        <StackPanel>
+                                            <TextBlock Text="{loc:Tr Setup.Summary.Location}" Style="{StaticResource Setup.Sub}" />
+                                            <TextBlock Text="{Binding SummaryLocation}" Style="{StaticResource Setup.Option}" Margin="0,0,0,8" />
+                                            <TextBlock Text="{loc:Tr Setup.Summary.Options}" Style="{StaticResource Setup.Sub}" />
+                                            <TextBlock Text="{Binding SummaryOptions}" Style="{StaticResource Setup.Option}" Margin="0,0,0,10" />
+                                            <TextBlock Text="{loc:Tr Setup.Summary.Later}" Style="{StaticResource Setup.Sub}" />
+                                        </StackPanel>
+                                    </HeaderedContentControl>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </ScrollViewer>
+                </DockPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

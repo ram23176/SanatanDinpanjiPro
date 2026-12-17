@@ -36,6 +36,39 @@ public sealed class LocKeyConverter : IMultiValueConverter
     public object[] ConvertBack(object value, Type[] targetTypes, object? parameter, CultureInfo culture) => throw new NotSupportedException();
 }
 
+/// <summary>
+/// RadioButton ↔ enum/int/string: মান ConverterParameter-এর সমান হলে true।
+/// ConvertBack-এ শুধু true হলে প্যারামিটারটি লক্ষ্য-টাইপে রূপান্তর করে ফেরত দেয়।
+/// </summary>
+public sealed class EqualsToBoolConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value is not null && parameter is not null && string.Equals(value.ToString(), parameter.ToString(), StringComparison.Ordinal);
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is not true || parameter is null) return Binding.DoNothing;
+        var p = parameter.ToString()!;
+        var t = Nullable.GetUnderlyingType(targetType) ?? targetType;
+        if (t.IsEnum) return Enum.Parse(t, p);
+        if (t == typeof(int)) return int.Parse(p, CultureInfo.InvariantCulture);
+        if (t == typeof(bool)) return bool.Parse(p);
+        return p;
+    }
+}
+
+/// <summary>মান ConverterParameter-এর সমান হলে Visible (যেমন Setup-এর ধাপ)।</summary>
+public sealed class EqualsToVisibilityConverter : IValueConverter
+{
+    public bool Invert { get; set; }
+
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        (value is not null && parameter is not null && string.Equals(value.ToString(), parameter.ToString(), StringComparison.Ordinal)) ^ Invert
+            ? Visibility.Visible : Visibility.Collapsed;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
+}
+
 /// <summary>বর্তমান ভাষা বাংলা হলে অঙ্কগুলো বাংলা অঙ্কে রূপান্তর করে।</summary>
 public sealed class LocalDigitsConverter : IValueConverter
 {

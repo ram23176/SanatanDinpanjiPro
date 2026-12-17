@@ -12,6 +12,10 @@
     <ui:BoolToVisibilityConverter x:Key="BoolToVisibility" />
     <ui:LocKeyConverter x:Key="LocKey" />
     <ui:LocalDigitsConverter x:Key="LocalDigits" />
+    <ui:EqualsToBoolConverter x:Key="EqualsToBool" />
+    <ui:EqualsToVisibilityConverter x:Key="EqualsToVisibility" />
+    <ui:EqualsToVisibilityConverter x:Key="NotEqualsToVisibility" Invert="True" />
+    <ui:BoolToVisibilityConverter x:Key="InverseBoolToVisibility" Invert="True" />
 
     <DropShadowEffect x:Key="Shadow.Card" BlurRadius="14" ShadowDepth="3" Direction="270" Opacity="0.22" Color="#7A4A10" />
     <DropShadowEffect x:Key="Shadow.Soft" BlurRadius="8" ShadowDepth="1.5" Direction="270" Opacity="0.25" Color="#5A2A00" />
@@ -178,6 +182,47 @@
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="#55FFD700" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Reference থেকে কাটা আলংকারিক ছবির (কলস, প্রদীপ, পঞ্জিকা) চৌকো কিনারা নরমভাবে মিলিয়ে দেয় -->
+    <RadialGradientBrush x:Key="Mask.Feather" Center="0.5,0.55" GradientOrigin="0.5,0.55" RadiusX="0.56" RadiusY="0.56">
+        <GradientStop Offset="0" Color="Black" />
+        <GradientStop Offset="0.72" Color="Black" />
+        <GradientStop Offset="1" Color="Transparent" />
+    </RadialGradientBrush>
+
+    <!-- হালকা (ক্রিম) পটভূমির উপর গোল আইকন-বোতাম: মেরুন ভরাট, সোনালি বর্ডার — যেমন Setup-এর "আমার অবস্থান" -->
+    <Style x:Key="Button.Round.Surface" TargetType="Button">
+        <Setter Property="Width" Value="44" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Button.Primary.Foreground}" />
+        <Setter Property="Background" Value="{DynamicResource Brush.Button.Primary.Background}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Gold}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual.Saffron}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="Bd" CornerRadius="22" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.5" />
+                        <Border x:Name="Ov" CornerRadius="22" Background="Transparent" />
+                        <Path Data="{Binding (ui:Ui.Icon), RelativeSource={RelativeSource TemplatedParent}}" Fill="{TemplateBinding Foreground}"
+                              Stretch="Uniform" Width="20" Height="20" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Ov" Property="Background" Value="{DynamicResource Brush.Button.HoverOverlay}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Ov" Property="Background" Value="{DynamicResource Brush.Button.PressedOverlay}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -484,6 +529,37 @@
                                                   TextElement.FontSize="{DynamicResource FontSize.Title}" TextElement.FontWeight="Bold" />
                             </StackPanel>
                         </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- হালকা Card (First Run Setup Reference): ক্রিম শিরোনাম-পট্টি, রঙিন আইকন, মেরুন শিরোনাম -->
+    <Style x:Key="Card.Light" TargetType="HeaderedContentControl">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Margin" Value="6" />
+        <Setter Property="Padding" Value="16,10,16,12" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HeaderedContentControl">
+                    <Border CornerRadius="14" BorderThickness="1.5" BorderBrush="{DynamicResource Brush.Card.Border}"
+                            Background="{DynamicResource Brush.Card.Background}" Effect="{StaticResource Shadow.Card}">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Top" CornerRadius="13,13,0,0" Background="{DynamicResource Brush.Card.AltBackground}"
+                                    BorderBrush="{DynamicResource Brush.Divider}" BorderThickness="0,0,0,1" Padding="14,7">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource Icon.Path}" Width="26" Height="26" Margin="0,0,10,0"
+                                          Fill="{Binding (ui:Ui.IconBrush), RelativeSource={RelativeSource TemplatedParent}, TargetNullValue={StaticResource Brush.Icon.Saffron}}"
+                                          Data="{Binding (ui:Ui.Icon), RelativeSource={RelativeSource TemplatedParent}}"
+                                          Visibility="{Binding (ui:Ui.Icon), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NullToCollapsed}}" />
+                                    <ContentPresenter ContentSource="Header" VerticalAlignment="Center"
+                                                      TextElement.Foreground="{DynamicResource Brush.Text.Accent}"
+                                                      TextElement.FontSize="{DynamicResource FontSize.Subtitle}" TextElement.FontWeight="Bold" />
+                                </StackPanel>
+                            </Border>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" />
+                        </DockPanel>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

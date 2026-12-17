@@ -9,7 +9,7 @@ param(
     [string[]]$AppArgs = @(),
     [int]$WaitSeconds = 6,
     [int]$ScrollNotches = 0,
-    [string]$Exe = (Join-Path (Split-Path -Parent $PSScriptRoot) 'src\SanatanDinpanjiPro.App\bin\Debug\net10.0-windows\win-x64\SanatanDinpanjiPro.exe')
+    [string]$Exe = (Join-Path (Split-Path -Parent $PSScriptRoot) 'src\SanatanDinpanjiPro.App\bin\Debug\net10.0-windows10.0.19041.0\win-x64\SanatanDinpanjiPro.exe')
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
